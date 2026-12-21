@@ -22,7 +22,7 @@ pub fn validate_tax_id(id: &str) -> bool {
         })
         .sum();
 
-    if sum % 5 == 0 {
+    if sum.is_multiple_of(5) {
         return true;
     }
 
@@ -30,7 +30,7 @@ pub fn validate_tax_id(id: &str) -> bool {
     let d7_product = digits[6] * 4;
     if d7_product >= 10 {
         let alt_sum = sum + 1;
-        if alt_sum % 5 == 0 {
+        if alt_sum.is_multiple_of(5) {
             return true;
         }
     }
@@ -49,13 +49,13 @@ pub fn validate_invoice(invoice: &mut Invoice) {
             message: format!("賣方統編驗證失敗: {}", invoice.seller_tax_id),
         });
     }
-    if let Some(ref buyer) = invoice.buyer_tax_id {
-        if !validate_tax_id(buyer) {
-            issues.push(ValidationIssue {
-                code: "INVALID_BUYER_TAX_ID".into(),
-                message: format!("買方統編驗證失敗: {buyer}"),
-            });
-        }
+    if let Some(ref buyer) = invoice.buyer_tax_id
+        && !validate_tax_id(buyer)
+    {
+        issues.push(ValidationIssue {
+            code: "INVALID_BUYER_TAX_ID".into(),
+            message: format!("買方統編驗證失敗: {buyer}"),
+        });
     }
 
     // 稅額驗算

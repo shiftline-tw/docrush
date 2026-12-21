@@ -145,7 +145,7 @@ fn qr_to_invoice(qr: invoice::QrInvoice, direction: TaxDirection) -> Invoice {
     };
     let tax_amount = qr.prefix.total_amount - qr.prefix.sales_amount;
     let period_month = qr.prefix.date.month();
-    let end_month = if period_month % 2 == 0 { period_month } else { period_month + 1 };
+    let end_month = if period_month.is_multiple_of(2) { period_month } else { period_month + 1 };
 
     let mut inv = Invoice {
         number: qr.prefix.invoice_number,

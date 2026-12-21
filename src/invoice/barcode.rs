@@ -23,7 +23,7 @@ pub fn parse_barcode(raw: &str) -> Result<BarcodeData> {
         .parse()
         .map_err(|_| Error::InvoiceFormat("期別月份解析失敗".into()))?;
 
-    if end_month % 2 != 0 || end_month == 0 || end_month > 12 {
+    if !end_month.is_multiple_of(2) || end_month == 0 || end_month > 12 {
         return Err(Error::InvoiceFormat(format!(
             "期別月份應為偶數 (02-12)，實際 {end_month:02}"
         )));
