@@ -1,8 +1,14 @@
 [package]
 name = "docrush"
-version = "0.1.0"
+version = "0.1.2"
 edition = "2024"
-description = "台灣記帳士文件解析引擎 — 統一發票 QR Code 解碼、PDF 文字萃取、會計匯出"
+description = "台灣記帳士文件解析引擎 — 統一發票 QR Code 解碼、銀行對帳單解析、會計分錄匯出"
+license = "MIT"
+repository = "https://github.com/shiftline-tw/docrush"
+homepage = "https://shiftline-tw.github.io/docrush/"
+keywords = ["taiwan", "invoice", "accounting", "qr-code", "bookkeeping"]
+categories = ["command-line-utilities", "parser-implementations"]
+readme = "README.md"
 
 [dependencies]
 axum = { version = "0.8", features = ["multipart", "json"] }
