@@ -43,7 +43,15 @@ DocRush 讓你用**拍照**或**掃描器**把發票資料秒轉成會計分錄�
 
 ## 快速開始
 
-### 方法一：直接下載（推薦）
+### 方法一：Homebrew 安裝（macOS 推薦）
+
+```bash
+brew tap shiftline-tw/tap
+brew install docrush
+docrush serve    # 開啟瀏覽器介面
+```
+
+### 方法二：直接下載
 
 前往 [Releases 頁面](https://github.com/shiftline-tw/docrush/releases/latest) 下載：
 
@@ -62,13 +70,19 @@ tar xzf docrush-macos-*.tar.gz
 **Windows：**
 解壓後執行 `docrush.exe serve`，瀏覽器開啟 http://localhost:3000
 
-### 方法二：線上試用（零安裝）
+### 方法三：線上試用（零安裝）
 
 直接到 **[docrush-xcf6.onrender.com](https://docrush-xcf6.onrender.com)** 開始使用。
 
 > 免費方案首次載入可能需要 ~50 秒（冷啟動），之後即時回應。
 
-### 方法三：從原始碼編譯
+### 方法四：cargo install
+
+```bash
+cargo install docrush
+```
+
+### 方法五：從原始碼編譯
 
 ```bash
 # 安裝 Rust
