@@ -126,6 +126,7 @@ pub fn export_vat_csv<W: Write>(writer: W, invoices: &[Invoice]) -> Result<()> {
     Ok(())
 }
 
+#[allow(clippy::too_many_arguments)]
 fn write_row<W: Write>(
     csv: &mut csv::Writer<W>,
     date: &str, voucher: &str, code: &str, name: &str,

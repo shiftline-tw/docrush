@@ -108,7 +108,7 @@ fn cmd_scan(files: Vec<PathBuf>, direction: &str, output: Option<PathBuf>) -> an
             let tax_amount = qr.prefix.total_amount - qr.prefix.sales_amount;
             let tax_type = if tax_amount > 0 { invoice::TaxType::Taxable } else { invoice::TaxType::Exempt };
             let period_month = qr.prefix.date.month();
-            let end_month = if period_month % 2 == 0 { period_month } else { period_month + 1 };
+            let end_month = if period_month.is_multiple_of(2) { period_month } else { period_month + 1 };
 
             let mut inv = invoice::Invoice {
                 number: qr.prefix.invoice_number.clone(),
