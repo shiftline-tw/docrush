@@ -1,0 +1,55 @@
+name: Update Homebrew Formula
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  update-tap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get release info
+        id: release
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          URL="https://github.com/shiftline-tw/docrush/archive/refs/tags/${TAG}.tar.gz"
+          SHA=$(curl -sL "$URL" | sha256sum | awk '{print $1}')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "sha256=$SHA" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          repository: shiftline-tw/homebrew-tap
+          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+
+      - name: Update formula
+        run: |
+          cat > Formula/docrush.rb << 'RUBY'
+          class Docrush < Formula
+            desc "Taiwan invoice parser for bookkeepers — QR decode, bank statement import, journal export"
+            homepage "https://shiftline-tw.github.io/docrush/"
+            url "${{ steps.release.outputs.url }}"
+            sha256 "${{ steps.release.outputs.sha256 }}"
+            license "MIT"
+
+            depends_on "rust" => :build
+
+            def install
+              system "cargo", "install", *std_cargo_args
+            end
+
+            test do
+              assert_match "docrush", shell_output("#{bin}/docrush --help")
+            end
+          end
+          RUBY
+
+      - name: Commit and push
+        run: |
+          git config user.name "shiftline-tw"
+          git config user.email "shiftline.tw+github@gmail.com"
+          git add Formula/docrush.rb
+          git commit -m "Update docrush to ${{ steps.release.outputs.version }}"
+          git push
