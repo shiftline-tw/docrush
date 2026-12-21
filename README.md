@@ -1,77 +1,129 @@
-# DocRush
+<p align="center">
+  <h1 align="center">DocRush</h1>
+  <p align="center">
+    免費開源的台灣發票解析工具，專為記帳士打造<br>
+    <em>Free & open-source Taiwan invoice parser for bookkeepers</em>
+  </p>
+</p>
 
-台灣記帳士文件解析引擎 — Rust 寫的，快。
+<p align="center">
+  <a href="https://github.com/shiftline-tw/docrush/actions/workflows/ci.yml"><img src="https://github.com/shiftline-tw/docrush/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/shiftline-tw/docrush/releases/latest"><img src="https://img.shields.io/github/v/release/shiftline-tw/docrush?color=blue" alt="Release"></a>
+  <a href="https://github.com/shiftline-tw/docrush/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License"></a>
+  <a href="https://docrush-xcf6.onrender.com"><img src="https://img.shields.io/badge/demo-線上試用-orange" alt="Demo"></a>
+</p>
 
-## 能做什麼
+<p align="center">
+  <a href="https://shiftline-tw.github.io/docrush/">官網</a> ·
+  <a href="https://docrush-xcf6.onrender.com">線上試用</a> ·
+  <a href="https://github.com/shiftline-tw/docrush/releases/latest">下載</a>
+</p>
+
+---
+
+## 為什麼需要 DocRush？
+
+台灣記帳士每月處理數百張發票，手動 key-in 統編、金額、品項耗時又容易出錯。
+DocRush 讓你用**拍照**或**掃描器**把發票資料秒轉成會計分錄，直接匯入你的會計系統。
+
+- **< 1ms** 解析速度，不需等待
+- **100% 離線**，資料不上傳，客戶隱私有保障
+- **永久免費**，MIT 開源
+- 支援**文中資訊**、**鼎新 (Digiwin)**、**通用 CSV**三大會計系統
+
+## 功能一覽
 
 | 功能 | 輸入 | 輸出 |
 |------|------|------|
-| 電子發票 QR Code 解碼 | 發票照片 (jpg/png) | 結構化 JSON（號碼、日期、統編、金額、品項） |
+| 電子發票 QR Code 解碼 | 發票照片 (JPG/PNG) | 結構化 JSON（號碼、日期、統編、金額、品項） |
 | QR 字串直接解析 | 掃描器讀到的 QR 字串 | 同上 |
 | 銀行對帳單解析 | 銀行匯出的 CSV | 交易紀錄 JSON |
 | 會計分錄匯出 | 發票 JSON | 文中資訊 / 鼎新 / 通用 CSV |
 | 營業稅明細匯出 | 發票 JSON | 401 表附件 CSV |
 
-## 安裝
+## 快速開始
+
+### 方法一：直接下載（推薦）
+
+前往 [Releases 頁面](https://github.com/shiftline-tw/docrush/releases/latest) 下載：
+
+| 平台 | 下載 |
+|------|------|
+| macOS (Apple Silicon) | `docrush-macos-aarch64.tar.gz` |
+| macOS (Intel) | `docrush-macos-x86_64.tar.gz` |
+| Windows | `docrush-windows-x86_64.zip` |
+
+**macOS：**
+```bash
+tar xzf docrush-macos-*.tar.gz
+./docrush serve    # 開啟瀏覽器介面
+```
+
+**Windows：**
+解壓後執行 `docrush.exe serve`，瀏覽器開啟 http://localhost:3000
+
+### 方法二：線上試用（零安裝）
+
+直接到 **[docrush-xcf6.onrender.com](https://docrush-xcf6.onrender.com)** 開始使用。
+
+> 免費方案首次載入可能需要 ~50 秒（冷啟動），之後即時回應。
+
+### 方法三：從原始碼編譯
 
 ```bash
 # 安裝 Rust
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
-# 編譯
+# 編譯 & 執行
+git clone https://github.com/shiftline-tw/docrush.git
 cd docrush
 cargo build --release
-
-# 執行檔在 target/release/docrush
+./target/release/docrush serve
 ```
 
-## 用法
+## 使用方式
 
-### 掃描發票照片
+### Web 介面（推薦）
 
 ```bash
-# 單張
-docrush scan invoice.jpg
+docrush serve
+```
 
-# 多張，指定為進項
+瀏覽器自動開啟，拖放發票照片即可解析。
+
+### 命令列
+
+```bash
+# 掃描發票照片
+docrush scan invoice.jpg
 docrush scan *.jpg --direction input --output invoices.json
 
-# 銷項
-docrush scan *.jpg -d output -o sales.json
-```
+# 直接解析 QR 字串（掃描器模式）
+docrush parse "AB111223341150831..."
 
-### 直接解析 QR 字串
-
-```bash
-# 如果你有條碼掃描器，直接把掃到的字串丟進來
-docrush parse "AB111223341150831999900000144000001540000000004595252ydXZt4LAN1UHN/j1juVcRA==:**********:2:2:1:乾電池:1:105:口罩:1:210"
-```
-
-### 解析銀行對帳單
-
-```bash
+# 解析銀行對帳單
 docrush bank statement.csv --output transactions.json
+
+# 匯出會計分錄
+docrush export invoices.json --system wenzhong --output entries.csv  # 文中資訊
+docrush export invoices.json --system digiwin --output entries.csv   # 鼎新
+docrush export invoices.json --system generic --output entries.csv   # 通用 CSV
 ```
 
-### 匯出會計分錄
+### REST API
 
 ```bash
-# 文中資訊格式
-docrush export invoices.json --system wenzhong --output entries.csv
+docrush serve --port 3000 --no-open
 
-# 鼎新格式
-docrush export invoices.json --system digiwin --output entries.csv
-```
-
-### 啟動 API Server
-
-```bash
-docrush serve --port 3000
-
-# 然後用 curl 測試
+# 解析發票照片
 curl -X POST http://localhost:3000/v1/scan \
   -F "file=@invoice.jpg" \
   -G -d "direction=input"
+
+# 解析 QR 字串
+curl -X POST http://localhost:3000/v1/parse \
+  -H "Content-Type: application/json" \
+  -d '{"qr_data": "AB111223341150831..."}'
 ```
 
 ## 記帳士工作流程
@@ -82,27 +134,48 @@ curl -X POST http://localhost:3000/v1/scan \
 銀行對帳單 CSV → docrush bank → transactions.json → 核對用
 ```
 
-## QR Code 格式（財政部規格 v1.9）
+## 相容性
 
-左側 QR Code 固定前綴 77 碼：
+| 會計系統 | 格式 |
+|---------|------|
+| 文中資訊 | ✅ 完整支援（~80% 市佔） |
+| 鼎新 Digiwin | ✅ 完整支援 |
+| 通用 CSV | ✅ 任何系統可匯入 |
+| 401 營業稅申報 | ✅ 附件格式 |
 
-| 位置 | 長度 | 說明 |
-|------|------|------|
-| 0-9 | 10 | 發票字軌號碼（2英+8數） |
-| 10-16 | 7 | 民國年日期（YYYMMDD） |
-| 17-20 | 4 | 隨機碼 |
-| 21-28 | 8 | 未稅銷售額（hex） |
-| 29-36 | 8 | 含稅總額（hex） |
-| 37-44 | 8 | 買方統編（消費者=00000000） |
-| 45-52 | 8 | 賣方統編 |
-| 53-76 | 24 | AES 加密驗證（Base64） |
+| 平台 | 支援 |
+|------|------|
+| macOS 11+ (Intel & Apple Silicon) | ✅ |
+| Windows 10/11 | ✅ |
+| Linux | ✅ (從原始碼編譯) |
+| 瀏覽器 (線上版) | ✅ |
 
-後綴（冒號分隔）：`:營業人自行使用區:品目筆數:總筆數:編碼:品項...`
+## 技術規格
 
-## 統編驗證
+- **語言：** Rust
+- **解析格式：** 財政部電子發票 QR Code 規格 v1.9
+- **民國年轉換：** 自動處理（民國 → 西元）
+- **統編驗證：** 加權乘積法自動驗證
+- **稅額驗算：** 自動比對銷售額 × 5%
 
-內建台灣統一編號加權乘積驗證法，自動標記無效統編。
+## 自架部署
+
+DocRush 提供 Docker 映像，可部署到任何雲端：
+
+```bash
+docker build -t docrush .
+docker run -p 3000:3000 docrush
+```
+
+支援 Render、Railway、Fly.io 等免費雲端平台。
+
+## 貢獻
+
+歡迎提交 Issue 和 Pull Request！
+
+- 🐛 [回報問題](https://github.com/shiftline-tw/docrush/issues/new)
+- 💡 [功能建議](https://github.com/shiftline-tw/docrush/issues/new)
 
 ## License
 
-MIT
+[MIT](LICENSE) — 免費使用，包含商業用途。

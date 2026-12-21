@@ -1,0 +1,26 @@
+name: 功能建議
+description: 建議 DocRush 新增的功能
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: 功能描述
+      description: 請描述你希望新增的功能
+      placeholder: 希望能支援 XX 格式的匯出...
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: 使用情境
+      description: 這個功能會如何幫助你的工作？
+      placeholder: 我的事務所使用 XX 系統，目前需要手動轉檔...
+  - type: dropdown
+    id: priority
+    attributes:
+      label: 對你的重要程度
+      options:
+        - 很重要，影響日常工作
+        - 有的話很好
+        - 只是建議
