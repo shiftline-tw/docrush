@@ -134,6 +134,20 @@ section{padding:var(--section-gap) 0}
 .compat-item{display:flex;align-items:center;gap:.75rem;font-weight:500}
 .compat-check{color:var(--accent);font-size:1.3rem;flex-shrink:0}
 
+/* ─── Use Cases ─── */
+.usecases{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.usecase{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:var(--radius);padding:2rem;
+  box-shadow:var(--card-shadow);position:relative;
+}
+.usecase::before{
+  content:'\201C';position:absolute;top:.5rem;left:1rem;
+  font-size:3rem;color:var(--accent);opacity:.3;line-height:1;font-family:Georgia,serif;
+}
+.usecase p{color:var(--fg-muted);font-size:.95rem;line-height:1.7;margin-bottom:1rem;padding-top:.5rem}
+.usecase-role{font-weight:700;font-size:.9rem;color:var(--fg)}
+
 /* ─── FAQ ─── */
 .faq{max-width:720px;margin:0 auto}
 .faq-item{border-bottom:1px solid var(--card-border);padding:1.2rem 0}
@@ -159,6 +173,34 @@ footer{
 }
 footer a{color:var(--fg-muted)}
 
+/* ─── Nav ─── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--card-border);
+  transition:transform .3s;
+}
+@media(prefers-color-scheme:dark){
+  .nav{background:rgba(15,23,42,.85)}
+}
+.nav-inner{
+  max-width:1080px;margin:0 auto;
+  padding:.75rem max(20px,env(safe-area-inset-left,0px));
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-brand{font-weight:900;font-size:1.1rem;color:var(--fg);text-decoration:none}
+.nav-links{display:flex;gap:1.5rem;align-items:center}
+.nav-links a{color:var(--fg-muted);font-size:.9rem;font-weight:500;text-decoration:none}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{
+  background:var(--accent);color:#fff!important;padding:.4rem 1rem;
+  border-radius:50px;font-size:.85rem;font-weight:700;
+}
+.nav-cta:hover{background:var(--accent-hover);text-decoration:none}
+@media(max-width:640px){
+  .nav-links a:not(.nav-cta){display:none}
+}
+
 /* ─── Responsive ─── */
 @media(max-width:640px){
   .hero{padding:3.5rem 0 3rem}
@@ -169,8 +211,22 @@ footer a{color:var(--fg-muted)}
 </head>
 <body>
 
+<!-- Nav -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">DocRush</a>
+    <div class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#how">流程</a>
+      <a href="#compat">相容性</a>
+      <a href="#faq">常見問題</a>
+      <a href="https://docrush-xcf6.onrender.com" target="_blank" class="nav-cta">線上試用</a>
+    </div>
+  </div>
+</nav>
+
 <!-- Hero -->
-<section class="hero">
+<section class="hero" style="padding-top:8rem">
   <div class="container">
     <div class="badge">永久免費 &middot; 開源</div>
     <h1>DocRush</h1>
@@ -215,7 +271,7 @@ footer a{color:var(--fg-muted)}
 </div>
 
 <!-- Features -->
-<section>
+<section id="features">
   <div class="container">
     <h2 class="section-title">為什麼選擇 DocRush？</h2>
     <p class="section-sub">我們理解記帳士每天面對大量紙本發票的痛苦，DocRush 把繁瑣的手工作業變成一鍵完成。</p>
@@ -267,7 +323,7 @@ footer a{color:var(--fg-muted)}
 </section>
 
 <!-- How it works -->
-<section style="background:var(--bg-alt)">
+<section id="how" style="background:var(--bg-alt)">
   <div class="container">
     <h2 class="section-title">三步驟搞定</h2>
     <p class="section-sub">從發票到分錄，整個流程不超過一分鐘。</p>
@@ -289,7 +345,7 @@ footer a{color:var(--fg-muted)}
 </section>
 
 <!-- Compatibility -->
-<section>
+<section id="compat">
   <div class="container">
     <h2 class="section-title">相容你正在用的系統</h2>
     <p class="section-sub">不管你用哪一套會計軟體，DocRush 都能無痛接軌。</p>
@@ -305,8 +361,30 @@ footer a{color:var(--fg-muted)}
   </div>
 </section>
 
+<!-- Use Cases -->
+<section>
+  <div class="container">
+    <h2 class="section-title">誰在用 DocRush？</h2>
+    <p class="section-sub">不同角色、不同情境，DocRush 都能幫上忙。</p>
+    <div class="usecases">
+      <div class="usecase">
+        <p>每個月要處理 200 多張進項發票，以前光 key-in 就要花兩天。現在拍照上傳、匯出 CSV，半天就搞定了。</p>
+        <div class="usecase-role">個人記帳士事務所</div>
+      </div>
+      <div class="usecase">
+        <p>事務所有 5 個人，把 DocRush 部署在內部伺服器上，大家用瀏覽器就能用。不用每台電腦都裝軟體，也不用擔心授權問題。</p>
+        <div class="usecase-role">中型記帳士事務所</div>
+      </div>
+      <div class="usecase">
+        <p>客戶的發票照片直接丟進 DocRush，解析出來的資料可以直接匯入文中。最重要的是資料不會外傳，客戶也放心。</p>
+        <div class="usecase-role">兼營記帳的會計師事務所</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
-<section style="background:var(--bg-alt)">
+<section id="faq" style="background:var(--bg-alt)">
   <div class="container">
     <h2 class="section-title">常見問題</h2>
     <p class="section-sub">關於 DocRush 你可能想知道的事。</p>
@@ -371,10 +449,16 @@ footer a{color:var(--fg-muted)}
 <script>
 document.querySelectorAll('.faq-q').forEach(q=>{
   q.addEventListener('click',()=>{
-    const item=q.parentElement;
-    item.classList.toggle('open');
+    q.parentElement.classList.toggle('open');
   });
 });
+let lastY=0;
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('nav');
+  const y=window.scrollY;
+  nav.style.transform=y>lastY&&y>80?'translateY(-100%)':'';
+  lastY=y;
+},{passive:true});
 </script>
 <script type="application/ld+json">
 {
