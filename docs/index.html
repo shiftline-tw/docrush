@@ -134,6 +134,15 @@ section{padding:var(--section-gap) 0}
 .compat-item{display:flex;align-items:center;gap:.75rem;font-weight:500}
 .compat-check{color:var(--accent);font-size:1.3rem;flex-shrink:0}
 
+/* ─── FAQ ─── */
+.faq{max-width:720px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--card-border);padding:1.2rem 0}
+.faq-q{font-weight:700;font-size:1.05rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-q::after{content:'+';font-size:1.3rem;color:var(--accent);flex-shrink:0;transition:transform .2s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{color:var(--fg-muted);font-size:.95rem;line-height:1.7;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;padding-top:0}
+.faq-item.open .faq-a{max-height:300px;padding-top:.8rem}
+
 /* ─── CTA ─── */
 .cta{
   background:var(--hero-gradient);color:#fff;border-radius:20px;
@@ -296,6 +305,40 @@ footer a{color:var(--fg-muted)}
   </div>
 </section>
 
+<!-- FAQ -->
+<section style="background:var(--bg-alt)">
+  <div class="container">
+    <h2 class="section-title">常見問題</h2>
+    <p class="section-sub">關於 DocRush 你可能想知道的事。</p>
+    <div class="faq">
+      <div class="faq-item">
+        <div class="faq-q">DocRush 真的完全免費嗎？</div>
+        <div class="faq-a">是的。DocRush 採用 MIT 開源授權，完全免費使用，沒有試用期、沒有功能限制、沒有隱藏費用。不管你是個人記帳士或事務所，都可以放心使用。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">發票資料會上傳到雲端嗎？</div>
+        <div class="faq-a">不會。桌面版的 DocRush 是完全離線運作的本機程式，所有發票解析都在你的電腦上完成。你的客戶資料不會經過任何外部伺服器。線上試用版的資料也不會被儲存。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">支援哪些發票格式？</div>
+        <div class="faq-a">目前支援財政部電子發票 QR Code 規格（v1.9），也就是統一發票上那兩個 QR Code。可以直接上傳發票圖片，DocRush 會自動辨識並解碼。也支援直接貼上 QR Code 原始字串。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">匯出的 CSV 可以直接匯入文中資訊嗎？</div>
+        <div class="faq-a">可以。DocRush 的匯出格式完全對應文中資訊會計系統的匯入規格，包含科目代號、借貸方向、金額等必要欄位。下載後直接匯入即可，不需要再手動調整。鼎新 Workflow 也同樣支援。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">需要安裝什麼軟體嗎？</div>
+        <div class="faq-a">不需要。下載後直接執行就好。macOS 用戶雙擊 .app 即可打開；Windows 用戶雙擊 .exe 即可。程式會自動在瀏覽器中開啟操作介面，不需要安裝任何額外軟體。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">事務所有多人需要使用，授權有限制嗎？</div>
+        <div class="faq-a">完全沒有限制。MIT 授權允許不限人數使用，事務所可以在所有電腦上安裝。也可以部署在內部伺服器上，讓同事透過瀏覽器使用。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CTA -->
 <section>
   <div class="container">
@@ -325,6 +368,14 @@ footer a{color:var(--fg-muted)}
   </div>
 </footer>
 
+<script>
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.parentElement;
+    item.classList.toggle('open');
+  });
+});
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -338,6 +389,20 @@ footer a{color:var(--fg-muted)}
   "downloadUrl": "https://github.com/shiftline-tw/docrush/releases/latest",
   "softwareVersion": "0.1.2",
   "author": {"@type": "Organization", "name": "ShiftLine"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "DocRush 真的完全免費嗎？", "acceptedAnswer": {"@type": "Answer", "text": "是的。DocRush 採用 MIT 開源授權，完全免費使用，沒有試用期、沒有功能限制、沒有隱藏費用。"}},
+    {"@type": "Question", "name": "發票資料會上傳到雲端嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不會。桌面版完全離線運作，所有發票解析都在你的電腦上完成。線上試用版的資料也不會被儲存。"}},
+    {"@type": "Question", "name": "支援哪些發票格式？", "acceptedAnswer": {"@type": "Answer", "text": "支援財政部電子發票 QR Code 規格 v1.9，可上傳發票圖片自動辨識，或直接貼上 QR Code 字串。"}},
+    {"@type": "Question", "name": "匯出的 CSV 可以直接匯入文中資訊嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。匯出格式完全對應文中資訊和鼎新 Workflow 的匯入規格，下載後直接匯入即可。"}},
+    {"@type": "Question", "name": "需要安裝什麼軟體嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。下載後直接執行，程式會自動在瀏覽器中開啟操作介面。"}},
+    {"@type": "Question", "name": "事務所有多人需要使用，授權有限制嗎？", "acceptedAnswer": {"@type": "Answer", "text": "完全沒有限制。MIT 授權允許不限人數使用，也可部署在內部伺服器上。"}}
+  ]
 }
 </script>
 </body>
