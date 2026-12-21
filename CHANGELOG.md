@@ -2,6 +2,22 @@
 
 所有重要的版本變更都會記錄在這個檔案中。
 
+## [0.1.3] - 2026-12-22
+
+### 新增
+- Web UI 深色模式 (Dark Mode)
+- 「試用範例資料」按鈕
+- Linux x86_64 建置支援
+- OG 圖片（社群分享預覽）
+- 導覽列 (Navigation bar)
+- 使用情境區塊
+- Homebrew 自動更新 workflow
+
+### 改善
+- macOS 建置改用 macos-14 runner
+- 回饋連結從 email 改為 GitHub Discussions
+- 新增 Homebrew 安裝方式到 README
+
 ## [0.1.2] - 2026-12-22
 
 ### 新增
