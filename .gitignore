@@ -1,0 +1,5 @@
+/target
+.env
+*.tmp
+*.app
+entries.csv
