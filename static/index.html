@@ -14,6 +14,16 @@
   --danger:#dc2626;--border:#e5e7eb;--shadow:0 1px 3px rgba(0,0,0,.1);
   --radius:8px;
 }
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;
+    --primary:#60a5fa;--primary-hover:#93bbfd;--primary-light:#1e3a5f;
+    --success:#4ade80;--success-light:#14532d;
+    --warn:#fbbf24;--warn-light:#78350f;
+    --danger:#f87171;--border:#334155;--shadow:0 1px 3px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
 .container{max-width:960px;margin:0 auto;padding:16px}
@@ -126,6 +136,7 @@ tr:hover td{background:#f1f5f9}
       <textarea id="qr-input" rows="3" placeholder="貼上左側 QR Code 內容（77碼以上）..."></textarea>
       <div class="btn-group">
         <button class="btn btn-primary" id="parse-btn">解析</button>
+        <button class="btn btn-outline" id="sample-btn">試用範例資料</button>
       </div>
       <div id="parse-status"></div>
     </div>
@@ -163,7 +174,9 @@ tr:hover td{background:#f1f5f9}
 
 <div class="feedback-bar">
   <span style="color:var(--muted);font-size:13px">覺得好用嗎？有什麼建議？</span>
-  <a href="mailto:chenwenze21@gmail.com?subject=DocRush%20回饋" style="margin-left:12px">寫信告訴我們</a>
+  <a href="https://github.com/shiftline-tw/docrush/discussions" style="margin-left:12px">到 GitHub 告訴我們</a>
+  <span style="color:var(--border);margin:0 8px">|</span>
+  <a href="https://shiftline-tw.github.io/docrush/" style="color:var(--muted);font-size:13px">官網</a>
 </div>
 
 <script>
@@ -404,6 +417,12 @@ document.getElementById('clear-btn').addEventListener('click', () => {
     invoices = [];
     updateInvoiceTable();
   }
+});
+
+// Sample data button
+document.getElementById('sample-btn').addEventListener('click', () => {
+  document.getElementById('qr-input').value = 'AB112233441150831999900000144000001540000000004595252ydXZt4LAN1UHN/j1juVcRA==:**********:2:2:1:飲料:1:160:文具:1:164';
+  document.getElementById('parse-btn').click();
 });
 
 // Init
