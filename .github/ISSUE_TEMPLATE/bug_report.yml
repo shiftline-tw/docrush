@@ -1,0 +1,48 @@
+name: 回報問題
+description: 回報 DocRush 的問題或錯誤
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: 問題描述
+      description: 請描述你遇到的問題
+      placeholder: 掃描某張發票時出現錯誤...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 重現步驟
+      description: 請描述如何重現這個問題
+      placeholder: |
+        1. 開啟 Web 介面
+        2. 上傳發票照片
+        3. 出現錯誤訊息
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 使用平台
+      options:
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Windows
+        - 線上版 (Render)
+        - Linux
+    validations:
+      required: true
+  - type: dropdown
+    id: usage
+    attributes:
+      label: 使用方式
+      options:
+        - Web 介面
+        - 命令列 (CLI)
+        - API
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      placeholder: v0.1.2
