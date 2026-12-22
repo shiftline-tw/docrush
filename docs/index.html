@@ -2,14 +2,14 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DocRush — 記帳士文件助手</title>
-<meta name="description" content="免費的發票解析工具，專為台灣記帳士打造。掃描發票 QR Code、匯入銀行對帳單、一鍵匯出會計分錄。支援文中資訊、鼎新、通用CSV。">
-<meta name="keywords" content="記帳士,發票,統一發票,QR Code,會計分錄,文中資訊,鼎新,Digiwin,銀行對帳單,進項,銷項,401申報,免費,開源,台灣">
+<meta name="description" content="免費的發票解析工具，專為台灣記帳士打造。手機拍照掃發票、匯入銀行對帳單、一鍵匯出會計分錄。電腦手機都能用，只有 3MB。">
+<meta name="keywords" content="記帳士,發票,統一發票,QR Code,會計分錄,文中資訊,鼎新,Digiwin,銀行對帳單,進項,銷項,401申報,免費,開源,台灣,手機,PWA">
 <meta name="author" content="ShiftLine">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DocRush — 免費的台灣發票解析工具">
-<meta property="og:description" content="專為記帳士打造：掃描 QR Code、匯入銀行對帳單、一鍵匯出會計分錄。永久免費、開源、100% 離線。">
+<meta property="og:description" content="手機拍照掃發票、一鍵匯出分錄。電腦手機都能用，只有 3MB，永久免費。">
 <meta property="og:url" content="https://shiftline-tw.github.io/docrush/">
 <meta property="og:site_name" content="DocRush">
 <meta property="og:locale" content="zh_TW">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://shiftline-tw.github.io/docrush/og-image.jpg">
 <meta name="twitter:title" content="DocRush — 免費的台灣發票解析工具">
-<meta name="twitter:description" content="專為記帳士打造：掃描 QR Code、匯入銀行對帳單、一鍵匯出會計分錄。永久免費、開源、100% 離線。">
+<meta name="twitter:description" content="手機拍照掃發票、一鍵匯出分錄。電腦手機都能用，只有 3MB，永久免費。">
 <link rel="canonical" href="https://shiftline-tw.github.io/docrush/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,8 +31,7 @@
   --accent:#2563eb;--accent-hover:#1d4ed8;--accent-light:#dbeafe;
   --card-bg:#ffffff;--card-border:#e2e8f0;--card-shadow:0 1px 3px rgba(0,0,0,.08);
   --hero-gradient:linear-gradient(135deg,#1e3a5f 0%,#2563eb 50%,#3b82f6 100%);
-  --section-gap:5rem;
-  --radius:12px;
+  --section-gap:5rem;--radius:12px;
 }
 @media(prefers-color-scheme:dark){
   :root{
@@ -42,6 +41,7 @@
     --hero-gradient:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#1e40af 100%);
     color-scheme:dark;
   }
+  .nav{background:rgba(15,23,42,.85) !important}
 }
 html{scroll-behavior:smooth}
 body{
@@ -51,20 +51,40 @@ body{
 }
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
+.container{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 
-.container{max-width:1080px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+/* Nav */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--card-border);transition:transform .3s;
+}
+.nav-inner{
+  max-width:1080px;margin:0 auto;
+  padding:.75rem max(20px,env(safe-area-inset-left,0px));
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-brand{font-weight:900;font-size:1.1rem;color:var(--fg);text-decoration:none}
+.nav-links{display:flex;gap:1.5rem;align-items:center}
+.nav-links a{color:var(--fg-muted);font-size:.9rem;font-weight:500;text-decoration:none}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{
+  background:var(--accent);color:#fff!important;padding:.4rem 1rem;
+  border-radius:50px;font-size:.85rem;font-weight:700;
+}
+.nav-cta:hover{background:var(--accent-hover);text-decoration:none}
 
-/* ─── Hero ─── */
+/* Hero */
 .hero{
   background:var(--hero-gradient);color:#fff;
-  padding:5rem 0 4rem;text-align:center;position:relative;overflow:hidden;
+  padding:8rem 0 4rem;text-align:center;position:relative;overflow:hidden;
 }
 .hero::after{
   content:'';position:absolute;bottom:-2px;left:0;right:0;height:80px;
   background:var(--bg);clip-path:ellipse(55% 100% at 50% 100%);
 }
 .hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:900;letter-spacing:-.02em;margin-bottom:.5rem}
-.hero .tagline{font-size:clamp(1rem,2.5vw,1.35rem);opacity:.9;max-width:600px;margin:0 auto 2rem}
+.hero .tagline{font-size:clamp(1rem,2.5vw,1.35rem);opacity:.9;max-width:640px;margin:0 auto 2rem}
 .hero-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
 .btn{
   display:inline-flex;align-items:center;gap:.5rem;
@@ -80,9 +100,9 @@ a:hover{text-decoration:underline}
   padding:.3rem .9rem;border-radius:50px;font-size:.85rem;font-weight:500;margin-bottom:1.2rem;
 }
 
-/* ─── Stats ─── */
+/* Stats */
 .stats{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
   gap:1.5rem;margin:-2rem auto 0;position:relative;z-index:2;
 }
 .stat{
@@ -93,15 +113,14 @@ a:hover{text-decoration:underline}
 .stat-number{font-size:1.8rem;font-weight:900;color:var(--accent)}
 .stat-label{font-size:.85rem;color:var(--fg-muted);margin-top:.2rem}
 
-/* ─── Sections ─── */
+/* Sections */
 section{padding:var(--section-gap) 0}
 .section-title{
-  font-size:clamp(1.5rem,3vw,2rem);font-weight:900;text-align:center;
-  margin-bottom:.5rem;
+  font-size:clamp(1.5rem,3vw,2rem);font-weight:900;text-align:center;margin-bottom:.5rem;
 }
 .section-sub{text-align:center;color:var(--fg-muted);max-width:600px;margin:0 auto 3rem;font-size:1.05rem}
 
-/* ─── Features ─── */
+/* Features */
 .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
 .feature{
   background:var(--card-bg);border:1px solid var(--card-border);
@@ -118,7 +137,7 @@ section{padding:var(--section-gap) 0}
 .feature h3{font-size:1.15rem;font-weight:700;margin-bottom:.5rem}
 .feature p{color:var(--fg-muted);font-size:.95rem;line-height:1.6}
 
-/* ─── How it works ─── */
+/* How it works */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;counter-reset:step}
 .step{text-align:center;position:relative}
 .step::before{
@@ -130,7 +149,58 @@ section{padding:var(--section-gap) 0}
 .step h3{font-size:1.05rem;font-weight:700;margin-bottom:.4rem}
 .step p{color:var(--fg-muted);font-size:.9rem}
 
-/* ─── Compatibility ─── */
+/* Download */
+.downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;max-width:800px;margin:0 auto}
+.dl-card{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:var(--radius);padding:2rem;text-align:center;
+  box-shadow:var(--card-shadow);transition:transform .2s,box-shadow .2s;
+  text-decoration:none;color:var(--fg);display:block;
+}
+.dl-card:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(37,99,235,.12);text-decoration:none}
+.dl-icon{font-size:2.5rem;margin-bottom:.8rem;display:block}
+.dl-platform{font-size:1.1rem;font-weight:700;margin-bottom:.3rem}
+.dl-detail{font-size:.85rem;color:var(--fg-muted)}
+.dl-badge{
+  display:inline-block;background:var(--accent);color:#fff;
+  padding:.3rem 1rem;border-radius:50px;font-size:.8rem;font-weight:600;margin-top:.8rem;
+}
+
+/* Mobile section */
+.mobile-demo{
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;
+}
+.mobile-steps{list-style:none;counter-reset:ms}
+.mobile-steps li{
+  counter-increment:ms;padding:.8rem 0;font-size:1rem;
+  display:flex;align-items:flex-start;gap:.8rem;
+}
+.mobile-steps li::before{
+  content:counter(ms);display:flex;align-items:center;justify-content:center;
+  min-width:32px;height:32px;border-radius:50%;
+  background:var(--accent);color:#fff;font-size:.85rem;font-weight:700;flex-shrink:0;
+}
+.mobile-steps li strong{display:block;font-size:.95rem}
+.mobile-steps li span{color:var(--fg-muted);font-size:.88rem}
+.phone-mockup{
+  background:var(--card-bg);border:3px solid var(--card-border);
+  border-radius:28px;padding:12px;max-width:280px;margin:0 auto;
+  box-shadow:0 20px 60px rgba(0,0,0,.12);
+}
+.phone-screen{
+  background:var(--accent);border-radius:18px;padding:2rem 1.2rem;
+  text-align:center;color:#fff;min-height:400px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;
+}
+.phone-screen .ps-icon{font-size:3rem}
+.phone-screen .ps-title{font-size:1.3rem;font-weight:900}
+.phone-screen .ps-desc{font-size:.9rem;opacity:.85}
+.phone-screen .ps-btn{
+  background:#fff;color:var(--accent);padding:.7rem 1.5rem;border-radius:50px;
+  font-weight:700;font-size:.9rem;margin-top:.5rem;display:inline-block;
+}
+
+/* Compatibility */
 .compat{
   background:var(--bg-alt);border-radius:var(--radius);padding:2.5rem;
   display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;
@@ -138,30 +208,16 @@ section{padding:var(--section-gap) 0}
 .compat-item{display:flex;align-items:center;gap:.75rem;font-weight:500}
 .compat-check{color:var(--accent);font-size:1.3rem;flex-shrink:0}
 
-/* ─── Use Cases ─── */
-.usecases{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
-.usecase{
-  background:var(--card-bg);border:1px solid var(--card-border);
-  border-radius:var(--radius);padding:2rem;
-  box-shadow:var(--card-shadow);position:relative;
-}
-.usecase::before{
-  content:'\201C';position:absolute;top:.5rem;left:1rem;
-  font-size:3rem;color:var(--accent);opacity:.3;line-height:1;font-family:Georgia,serif;
-}
-.usecase p{color:var(--fg-muted);font-size:.95rem;line-height:1.7;margin-bottom:1rem;padding-top:.5rem}
-.usecase-role{font-weight:700;font-size:.9rem;color:var(--fg)}
-
-/* ─── FAQ ─── */
+/* FAQ */
 .faq{max-width:720px;margin:0 auto}
 .faq-item{border-bottom:1px solid var(--card-border);padding:1.2rem 0}
-.faq-q{font-weight:700;font-size:1.05rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-q{font-weight:700;font-size:1.05rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;-webkit-tap-highlight-color:transparent}
 .faq-q::after{content:'+';font-size:1.3rem;color:var(--accent);flex-shrink:0;transition:transform .2s}
 .faq-item.open .faq-q::after{transform:rotate(45deg)}
 .faq-a{color:var(--fg-muted);font-size:.95rem;line-height:1.7;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;padding-top:0}
 .faq-item.open .faq-a{max-height:300px;padding-top:.8rem}
 
-/* ─── CTA ─── */
+/* CTA */
 .cta{
   background:var(--hero-gradient);color:#fff;border-radius:20px;
   padding:3.5rem 2rem;text-align:center;margin-bottom:2rem;
@@ -170,46 +226,25 @@ section{padding:var(--section-gap) 0}
 .cta p{opacity:.9;margin-bottom:2rem;font-size:1.05rem}
 .cta .btn-primary{font-size:1.05rem;padding:1rem 2.5rem}
 
-/* ─── Footer ─── */
+/* Footer */
 footer{
   border-top:1px solid var(--card-border);padding:2rem 0;
   text-align:center;color:var(--fg-muted);font-size:.85rem;
 }
 footer a{color:var(--fg-muted)}
 
-/* ─── Nav ─── */
-.nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  background:rgba(255,255,255,.85);backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--card-border);
-  transition:transform .3s;
-}
-@media(prefers-color-scheme:dark){
-  .nav{background:rgba(15,23,42,.85)}
-}
-.nav-inner{
-  max-width:1080px;margin:0 auto;
-  padding:.75rem max(20px,env(safe-area-inset-left,0px));
-  display:flex;align-items:center;justify-content:space-between;
-}
-.nav-brand{font-weight:900;font-size:1.1rem;color:var(--fg);text-decoration:none}
-.nav-links{display:flex;gap:1.5rem;align-items:center}
-.nav-links a{color:var(--fg-muted);font-size:.9rem;font-weight:500;text-decoration:none}
-.nav-links a:hover{color:var(--accent)}
-.nav-cta{
-  background:var(--accent);color:#fff!important;padding:.4rem 1rem;
-  border-radius:50px;font-size:.85rem;font-weight:700;
-}
-.nav-cta:hover{background:var(--accent-hover);text-decoration:none}
+/* Responsive */
 @media(max-width:640px){
   .nav-links a:not(.nav-cta){display:none}
-}
-
-/* ─── Responsive ─── */
-@media(max-width:640px){
-  .hero{padding:3.5rem 0 3rem}
+  .hero{padding:6rem 0 3rem}
   section{padding:3rem 0}
   .compat{padding:1.5rem}
+  .mobile-demo{grid-template-columns:1fr;gap:2rem}
+  .phone-mockup{max-width:240px}
+  .downloads{grid-template-columns:1fr 1fr}
+}
+@media(max-width:400px){
+  .downloads{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -221,32 +256,28 @@ footer a{color:var(--fg-muted)}
     <a href="#" class="nav-brand">DocRush</a>
     <div class="nav-links">
       <a href="#features">功能</a>
-      <a href="#how">流程</a>
-      <a href="#compat">相容性</a>
+      <a href="#download">下載</a>
+      <a href="#mobile">手機版</a>
       <a href="#faq">常見問題</a>
-      <a href="https://docrush-xcf6.onrender.com" target="_blank" class="nav-cta">線上試用</a>
+      <a href="https://docrush-xcf6.onrender.com" target="_blank" class="nav-cta">立即使用</a>
     </div>
   </div>
 </nav>
 
 <!-- Hero -->
-<section class="hero" style="padding-top:8rem">
+<section class="hero">
   <div class="container">
-    <div class="badge">永久免費 &middot; 開源</div>
+    <div class="badge">永久免費 &middot; 電腦手機都能用 &middot; 只有 3MB</div>
     <h1>DocRush</h1>
-    <p class="tagline">專為台灣記帳士打造的文件解析引擎。<br>掃發票、讀對帳單、出分錄，一氣呵成。</p>
+    <p class="tagline">專為台灣記帳士打造的發票解析工具。<br>手機拍照掃發票、一鍵匯出分錄，零手工輸入。</p>
     <div class="hero-buttons">
-      <a href="https://github.com/shiftline-tw/docrush/releases/latest" class="btn btn-primary">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        免費下載
-      </a>
-      <a href="https://docrush-xcf6.onrender.com" class="btn btn-secondary" target="_blank">
+      <a href="https://docrush-xcf6.onrender.com" class="btn btn-primary" target="_blank">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-        線上試用
+        立即使用（免安裝）
       </a>
-      <a href="https://github.com/shiftline-tw/docrush" class="btn btn-secondary">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        GitHub 原始碼
+      <a href="#download" class="btn btn-secondary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下載桌面版
       </a>
     </div>
   </div>
@@ -257,19 +288,23 @@ footer a{color:var(--fg-muted)}
   <div class="stats">
     <div class="stat">
       <div class="stat-number">&lt;1ms</div>
-      <div class="stat-label">單張發票解析速度</div>
+      <div class="stat-label">單張發票解析</div>
     </div>
     <div class="stat">
-      <div class="stat-number">3</div>
-      <div class="stat-label">支援會計系統</div>
+      <div class="stat-number">3MB</div>
+      <div class="stat-label">程式大小</div>
     </div>
     <div class="stat">
       <div class="stat-number">100%</div>
-      <div class="stat-label">離線運作</div>
+      <div class="stat-label">離線可用</div>
     </div>
     <div class="stat">
       <div class="stat-number">$0</div>
       <div class="stat-label">永久免費</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">4</div>
+      <div class="stat-label">平台支援</div>
     </div>
   </div>
 </div>
@@ -278,49 +313,37 @@ footer a{color:var(--fg-muted)}
 <section id="features">
   <div class="container">
     <h2 class="section-title">為什麼選擇 DocRush？</h2>
-    <p class="section-sub">我們理解記帳士每天面對大量紙本發票的痛苦，DocRush 把繁瑣的手工作業變成一鍵完成。</p>
+    <p class="section-sub">把繁瑣的手工作業變成一鍵完成。</p>
     <div class="features">
       <div class="feature">
-        <div class="feature-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-        </div>
-        <h3>發票 QR Code 解析</h3>
-        <p>支援財政部電子發票 QR Code 規格 v1.9。拍照上傳或直接貼上 QR 字串，自動解析發票號碼、日期、金額、品項明細。</p>
+        <div class="feature-icon">📸</div>
+        <h3>手機拍照掃發票</h3>
+        <p>打開手機、拍照、完成。自動辨識發票 QR Code，解析出號碼、日期、金額、品項明細。不用回辦公室用掃描器。</p>
       </div>
       <div class="feature">
-        <div class="feature-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        </div>
+        <div class="feature-icon">🏦</div>
         <h3>銀行對帳單匯入</h3>
-        <p>上傳銀行 CSV 對帳單，自動辨識欄位格式（日期、摘要、存入、支出、餘額），不怕各銀行格式不同。</p>
+        <p>上傳銀行 CSV，自動辨識各銀行的欄位格式，不管是民國年還是西元年都認得。</p>
       </div>
       <div class="feature">
-        <div class="feature-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-        </div>
-        <h3>一鍵匯出會計分錄</h3>
-        <p>解析完的發票直接匯出 CSV，支援文中資訊、鼎新 Workflow、通用格式，以及 401 申報用的進銷項明細。</p>
+        <div class="feature-icon">📋</div>
+        <h3>一鍵匯出分錄</h3>
+        <p>自動產生借貸分錄 CSV，直接匯入文中資訊、鼎新 Workflow，或通用格式。也能匯出 401 營業稅明細。</p>
       </div>
       <div class="feature">
-        <div class="feature-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
+        <div class="feature-icon">🔒</div>
         <h3>資料不外傳</h3>
-        <p>所有運算都在你的電腦上完成，發票資料不會上傳到任何雲端伺服器。客戶資料安全，你安心。</p>
+        <p>桌面版所有運算在你的電腦上完成，發票資料不會上傳到任何伺服器。客戶資料安全，你安心。</p>
       </div>
       <div class="feature">
-        <div class="feature-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        </div>
-        <h3>極速處理</h3>
-        <p>以 Rust 語言打造，單張發票解析不到 1 毫秒。整批幾百張發票也能秒速完成，不耽誤你的工作。</p>
+        <div class="feature-icon">⚡</div>
+        <h3>極速且精簡</h3>
+        <p>Rust 語言打造，程式只有 3MB。單張發票解析不到 1 毫秒，整批幾百張也秒速完成。</p>
       </div>
       <div class="feature">
-        <div class="feature-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        </div>
-        <h3>簡單好用</h3>
-        <p>macOS 雙擊打開，瀏覽器自動開啟操作介面。拖拉上傳檔案就好，不需要任何技術背景。</p>
+        <div class="feature-icon">📱</div>
+        <h3>電腦手機都能用</h3>
+        <p>macOS、Windows、Linux 桌面版，加上手機瀏覽器直接用。加到主畫面就像 App 一樣。</p>
       </div>
     </div>
   </div>
@@ -333,12 +356,12 @@ footer a{color:var(--fg-muted)}
     <p class="section-sub">從發票到分錄，整個流程不超過一分鐘。</p>
     <div class="steps">
       <div class="step">
-        <h3>上傳發票</h3>
-        <p>拍照上傳發票圖片，或直接貼上 QR Code 字串。支援批次處理多張發票。</p>
+        <h3>拍照或上傳</h3>
+        <p>手機拍照、電腦上傳圖片，或直接貼上 QR Code 字串。支援批次處理多張發票。</p>
       </div>
       <div class="step">
         <h3>自動解析</h3>
-        <p>系統自動辨識 QR Code，解析出發票號碼、統編、金額、稅額，並驗證資料正確性。</p>
+        <p>自動辨識 QR Code，解析出發票號碼、統編、金額、稅額，並驗證資料正確性。</p>
       </div>
       <div class="step">
         <h3>匯出分錄</h3>
@@ -348,41 +371,102 @@ footer a{color:var(--fg-muted)}
   </div>
 </section>
 
+<!-- Download -->
+<section id="download">
+  <div class="container">
+    <h2 class="section-title">免費下載</h2>
+    <p class="section-sub">選擇你的平台，下載後直接執行，不用安裝。</p>
+    <div class="downloads">
+      <a href="https://github.com/shiftline-tw/docrush/releases/latest" class="dl-card">
+        <span class="dl-icon">🍎</span>
+        <div class="dl-platform">macOS</div>
+        <div class="dl-detail">Apple Silicon + Intel</div>
+        <div class="dl-badge">下載</div>
+      </a>
+      <a href="https://github.com/shiftline-tw/docrush/releases/latest" class="dl-card">
+        <span class="dl-icon">🪟</span>
+        <div class="dl-platform">Windows</div>
+        <div class="dl-detail">Windows 10 / 11</div>
+        <div class="dl-badge">下載</div>
+      </a>
+      <a href="https://github.com/shiftline-tw/docrush/releases/latest" class="dl-card">
+        <span class="dl-icon">🐧</span>
+        <div class="dl-platform">Linux</div>
+        <div class="dl-detail">x86_64</div>
+        <div class="dl-badge">下載</div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:2rem">
+      <p style="color:var(--fg-muted);font-size:.95rem">macOS 也可以用 Homebrew：</p>
+      <code style="display:inline-block;background:var(--bg-alt);padding:.6rem 1.2rem;border-radius:8px;font-size:.95rem;margin-top:.5rem;border:1px solid var(--card-border)">brew install shiftline-tw/tap/docrush</code>
+    </div>
+  </div>
+</section>
+
+<!-- Mobile -->
+<section id="mobile" style="background:var(--bg-alt)">
+  <div class="container">
+    <h2 class="section-title">手機也能用</h2>
+    <p class="section-sub">不用裝 App，打開瀏覽器就能掃發票。加到主畫面後更像原生 App。</p>
+    <div class="mobile-demo">
+      <div>
+        <ol class="mobile-steps">
+          <li>
+            <div>
+              <strong>打開線上版</strong>
+              <span>手機瀏覽器直接開 DocRush 線上版</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>拍照掃描</strong>
+              <span>點「拍照掃描發票」按鈕，直接開相機拍發票 QR Code</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>查看結果、匯出</strong>
+              <span>秒速解析，一鍵匯出 CSV 分錄</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>加到主畫面</strong>
+              <span>iPhone：分享 → 加入主畫面<br>Android：選單 → 安裝應用程式</span>
+            </div>
+          </li>
+        </ol>
+        <a href="https://docrush-xcf6.onrender.com" class="btn btn-primary" target="_blank" style="margin-top:1.5rem;background:var(--accent);color:#fff;border-radius:50px">
+          打開手機版 &rarr;
+        </a>
+      </div>
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <div class="ps-icon">📸</div>
+          <div class="ps-title">DocRush</div>
+          <div class="ps-desc">拍照掃發票<br>一鍵出分錄</div>
+          <div class="ps-btn">拍照掃描發票</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Compatibility -->
 <section id="compat">
   <div class="container">
     <h2 class="section-title">相容你正在用的系統</h2>
-    <p class="section-sub">不管你用哪一套會計軟體，DocRush 都能無痛接軌。</p>
+    <p class="section-sub">不管你用哪一套會計軟體、哪個平台，DocRush 都能無痛接軌。</p>
     <div class="compat">
       <div class="compat-item"><span class="compat-check">&check;</span> 文中資訊會計系統</div>
       <div class="compat-item"><span class="compat-check">&check;</span> 鼎新 Workflow / ERP</div>
       <div class="compat-item"><span class="compat-check">&check;</span> 通用 CSV 格式</div>
       <div class="compat-item"><span class="compat-check">&check;</span> 401 申報進銷項明細</div>
-      <div class="compat-item"><span class="compat-check">&check;</span> macOS 11 以上</div>
+      <div class="compat-item"><span class="compat-check">&check;</span> macOS（Apple Silicon + Intel）</div>
       <div class="compat-item"><span class="compat-check">&check;</span> Windows 10 / 11</div>
-      <div class="compat-item"><span class="compat-check">&check;</span> 命令列 / API 模式</div>
-    </div>
-  </div>
-</section>
-
-<!-- Use Cases -->
-<section>
-  <div class="container">
-    <h2 class="section-title">誰在用 DocRush？</h2>
-    <p class="section-sub">不同角色、不同情境，DocRush 都能幫上忙。</p>
-    <div class="usecases">
-      <div class="usecase">
-        <p>每個月要處理 200 多張進項發票，以前光 key-in 就要花兩天。現在拍照上傳、匯出 CSV，半天就搞定了。</p>
-        <div class="usecase-role">個人記帳士事務所</div>
-      </div>
-      <div class="usecase">
-        <p>事務所有 5 個人，把 DocRush 部署在內部伺服器上，大家用瀏覽器就能用。不用每台電腦都裝軟體，也不用擔心授權問題。</p>
-        <div class="usecase-role">中型記帳士事務所</div>
-      </div>
-      <div class="usecase">
-        <p>客戶的發票照片直接丟進 DocRush，解析出來的資料可以直接匯入文中。最重要的是資料不會外傳，客戶也放心。</p>
-        <div class="usecase-role">兼營記帳的會計師事務所</div>
-      </div>
+      <div class="compat-item"><span class="compat-check">&check;</span> Linux x86_64</div>
+      <div class="compat-item"><span class="compat-check">&check;</span> iPhone / Android 手機瀏覽器</div>
+      <div class="compat-item"><span class="compat-check">&check;</span> Homebrew (macOS)</div>
     </div>
   </div>
 </section>
@@ -391,31 +475,34 @@ footer a{color:var(--fg-muted)}
 <section id="faq" style="background:var(--bg-alt)">
   <div class="container">
     <h2 class="section-title">常見問題</h2>
-    <p class="section-sub">關於 DocRush 你可能想知道的事。</p>
     <div class="faq">
       <div class="faq-item">
-        <div class="faq-q">DocRush 真的完全免費嗎？</div>
-        <div class="faq-a">是的。DocRush 採用 MIT 開源授權，完全免費使用，沒有試用期、沒有功能限制、沒有隱藏費用。不管你是個人記帳士或事務所，都可以放心使用。</div>
+        <div class="faq-q">真的完全免費嗎？</div>
+        <div class="faq-a">是的。MIT 開源授權，沒有試用期、沒有功能限制、沒有隱藏費用。個人或事務所都可以放心使用。</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">發票資料會上傳到雲端嗎？</div>
-        <div class="faq-a">不會。桌面版的 DocRush 是完全離線運作的本機程式，所有發票解析都在你的電腦上完成。你的客戶資料不會經過任何外部伺服器。線上試用版的資料也不會被儲存。</div>
+        <div class="faq-a">桌面版完全離線，資料不經過任何外部伺服器。線上版的資料也不會被儲存，關掉頁面就清除。</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">支援哪些發票格式？</div>
-        <div class="faq-a">目前支援財政部電子發票 QR Code 規格（v1.9），也就是統一發票上那兩個 QR Code。可以直接上傳發票圖片，DocRush 會自動辨識並解碼。也支援直接貼上 QR Code 原始字串。</div>
+        <div class="faq-q">支援哪些發票？</div>
+        <div class="faq-a">支援財政部電子發票 QR Code 規格 v1.9。可以上傳發票照片讓系統自動辨識，也可以直接貼上條碼掃描器讀到的字串。</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">匯出的 CSV 可以直接匯入文中資訊嗎？</div>
-        <div class="faq-a">可以。DocRush 的匯出格式完全對應文中資訊會計系統的匯入規格，包含科目代號、借貸方向、金額等必要欄位。下載後直接匯入即可，不需要再手動調整。鼎新 Workflow 也同樣支援。</div>
+        <div class="faq-q">匯出的 CSV 可以直接匯入文中嗎？</div>
+        <div class="faq-a">可以。匯出格式完全對應文中資訊和鼎新的匯入規格，含科目代號、借貸金額，下載後直接匯入。</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">需要安裝什麼軟體嗎？</div>
-        <div class="faq-a">不需要。下載後直接執行就好。macOS 用戶雙擊 .app 即可打開；Windows 用戶雙擊 .exe 即可。程式會自動在瀏覽器中開啟操作介面，不需要安裝任何額外軟體。</div>
+        <div class="faq-q">手機能用嗎？</div>
+        <div class="faq-a">能。用手機瀏覽器打開線上版，點「拍照掃描發票」就能用相機掃描。可以加到主畫面當 App 使用。</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">事務所有多人需要使用，授權有限制嗎？</div>
-        <div class="faq-a">完全沒有限制。MIT 授權允許不限人數使用，事務所可以在所有電腦上安裝。也可以部署在內部伺服器上，讓同事透過瀏覽器使用。</div>
+        <div class="faq-q">需要安裝什麼？</div>
+        <div class="faq-a">不需要。桌面版下載後直接執行，程式只有 3MB。手機版打開網址就能用，不用裝 App。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">事務所多人用，授權有限制嗎？</div>
+        <div class="faq-a">完全沒限制。MIT 授權不限人數，也可以部署在內部伺服器上讓同事共用。</div>
       </div>
     </div>
   </div>
@@ -425,13 +512,13 @@ footer a{color:var(--fg-muted)}
 <section>
   <div class="container">
     <div class="cta">
-      <h2>開始省下你的時間</h2>
-      <p>永久免費、開源、離線運作。現在就試試看。</p>
-      <a href="https://github.com/shiftline-tw/docrush/releases/latest" class="btn btn-primary">
-        免費下載
+      <h2>現在就試試看</h2>
+      <p>免安裝、免註冊，打開就能用。</p>
+      <a href="https://docrush-xcf6.onrender.com" class="btn btn-primary" target="_blank">
+        立即使用 DocRush
       </a>
       <div style="margin-top:1rem">
-        <a href="https://docrush-xcf6.onrender.com" target="_blank" style="color:var(--fg-muted);font-size:.95rem">或直接線上試用 &rarr;</a>
+        <a href="#download" style="color:rgba(255,255,255,.7);font-size:.95rem">或下載桌面版 &rarr;</a>
       </div>
     </div>
   </div>
@@ -443,6 +530,8 @@ footer a{color:var(--fg-muted)}
     <p>DocRush &mdash; 台灣記帳士的文件好幫手</p>
     <p style="margin-top:.5rem">
       <a href="https://github.com/shiftline-tw/docrush">GitHub</a>
+      &nbsp;&middot;&nbsp;
+      <a href="https://github.com/shiftline-tw/docrush/discussions">社群討論</a>
       &nbsp;&middot;&nbsp;
       <a href="mailto:shiftline.tw+github@gmail.com">聯繫我們</a>
     </p>
@@ -470,12 +559,13 @@ window.addEventListener('scroll',()=>{
   "@type": "SoftwareApplication",
   "name": "DocRush",
   "applicationCategory": "BusinessApplication",
-  "operatingSystem": "macOS, Windows",
+  "operatingSystem": "macOS, Windows, Linux",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"},
-  "description": "免費開源的台灣發票解析工具，專為記帳士打造。掃描 QR Code、匯入銀行對帳單、一鍵匯出會計分錄。",
+  "description": "免費開源的台灣發票解析工具，專為記帳士打造。手機拍照掃發票、匯入銀行對帳單、一鍵匯出會計分錄。",
   "url": "https://shiftline-tw.github.io/docrush/",
   "downloadUrl": "https://github.com/shiftline-tw/docrush/releases/latest",
-  "softwareVersion": "0.1.3",
+  "softwareVersion": "0.2.0",
+  "fileSize": "3MB",
   "author": {"@type": "Organization", "name": "ShiftLine"}
 }
 </script>
@@ -484,12 +574,13 @@ window.addEventListener('scroll',()=>{
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "DocRush 真的完全免費嗎？", "acceptedAnswer": {"@type": "Answer", "text": "是的。DocRush 採用 MIT 開源授權，完全免費使用，沒有試用期、沒有功能限制、沒有隱藏費用。"}},
-    {"@type": "Question", "name": "發票資料會上傳到雲端嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不會。桌面版完全離線運作，所有發票解析都在你的電腦上完成。線上試用版的資料也不會被儲存。"}},
-    {"@type": "Question", "name": "支援哪些發票格式？", "acceptedAnswer": {"@type": "Answer", "text": "支援財政部電子發票 QR Code 規格 v1.9，可上傳發票圖片自動辨識，或直接貼上 QR Code 字串。"}},
-    {"@type": "Question", "name": "匯出的 CSV 可以直接匯入文中資訊嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。匯出格式完全對應文中資訊和鼎新 Workflow 的匯入規格，下載後直接匯入即可。"}},
-    {"@type": "Question", "name": "需要安裝什麼軟體嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。下載後直接執行，程式會自動在瀏覽器中開啟操作介面。"}},
-    {"@type": "Question", "name": "事務所有多人需要使用，授權有限制嗎？", "acceptedAnswer": {"@type": "Answer", "text": "完全沒有限制。MIT 授權允許不限人數使用，也可部署在內部伺服器上。"}}
+    {"@type": "Question", "name": "DocRush 真的完全免費嗎？", "acceptedAnswer": {"@type": "Answer", "text": "是的。MIT 開源授權，沒有試用期、沒有功能限制、沒有隱藏費用。"}},
+    {"@type": "Question", "name": "發票資料會上傳到雲端嗎？", "acceptedAnswer": {"@type": "Answer", "text": "桌面版完全離線，資料不經過外部伺服器。線上版資料不會被儲存。"}},
+    {"@type": "Question", "name": "支援哪些發票格式？", "acceptedAnswer": {"@type": "Answer", "text": "支援財政部電子發票 QR Code 規格 v1.9，可上傳照片或貼上字串。"}},
+    {"@type": "Question", "name": "匯出的 CSV 可以直接匯入文中資訊嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。匯出格式完全對應文中資訊和鼎新的匯入規格，下載後直接匯入。"}},
+    {"@type": "Question", "name": "手機能用嗎？", "acceptedAnswer": {"@type": "Answer", "text": "能。用手機瀏覽器打開線上版，點拍照掃描發票就能用相機掃描。可加到主畫面當 App。"}},
+    {"@type": "Question", "name": "需要安裝什麼？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。桌面版下載直接執行，只有 3MB。手機版打開網址就能用。"}},
+    {"@type": "Question", "name": "事務所多人使用有限制嗎？", "acceptedAnswer": {"@type": "Answer", "text": "完全沒限制。MIT 授權不限人數，也可部署在內部伺服器上共用。"}}
   ]
 }
 </script>
