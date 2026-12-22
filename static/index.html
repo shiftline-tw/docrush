@@ -2,7 +2,14 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="DocRush">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.svg">
 <title>DocRush - 記帳士文件助手</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -12,7 +19,8 @@
   --success:#16a34a;--success-light:#dcfce7;
   --warn:#d97706;--warn-light:#fef3c7;
   --danger:#dc2626;--border:#e5e7eb;--shadow:0 1px 3px rgba(0,0,0,.1);
-  --radius:8px;
+  --radius:10px;--safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
 }
 @media(prefers-color-scheme:dark){
   :root{
@@ -23,39 +31,69 @@
     --danger:#f87171;--border:#334155;--shadow:0 1px 3px rgba(0,0,0,.3);
     color-scheme:dark;
   }
+  .drop-zone{background:var(--card) !important}
+  tr:hover td{background:var(--primary-light) !important}
 }
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+  background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;
+  padding-top:var(--safe-top);padding-bottom:calc(60px + var(--safe-bottom));
+  -webkit-text-size-adjust:100%}
 .container{max-width:960px;margin:0 auto;padding:16px}
-header{text-align:center;padding:32px 0 24px}
-header h1{font-size:28px;font-weight:700;color:var(--primary)}
-header p{color:var(--muted);margin-top:4px;font-size:15px}
-.tabs{display:flex;gap:4px;border-bottom:2px solid var(--border);margin-bottom:24px}
-.tab{padding:12px 24px;cursor:pointer;border:none;background:none;font-size:15px;
+header{text-align:center;padding:24px 0 16px}
+header h1{font-size:26px;font-weight:700;color:var(--primary)}
+header p{color:var(--muted);margin-top:2px;font-size:14px}
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:20px;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:12px 20px;cursor:pointer;border:none;background:none;font-size:14px;
   color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-2px;
-  font-weight:500;transition:.2s}
+  font-weight:500;transition:.2s;white-space:nowrap;min-height:44px;
+  -webkit-tap-highlight-color:transparent}
 .tab:hover{color:var(--text)}
 .tab.active{color:var(--primary);border-bottom-color:var(--primary)}
 .panel{display:none}
 .panel.active{display:block}
 .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
-  padding:24px;margin-bottom:20px;border:1px solid var(--border)}
-.card h2{font-size:18px;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+  padding:20px;margin-bottom:16px;border:1px solid var(--border)}
+.card h2{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+
+/* Camera button — mobile hero action */
+.camera-section{margin-bottom:16px}
+.camera-btn{display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;padding:18px;border-radius:var(--radius);border:none;
+  background:var(--primary);color:#fff;font-size:17px;font-weight:600;
+  cursor:pointer;min-height:56px;-webkit-tap-highlight-color:transparent;
+  transition:background .2s}
+.camera-btn:hover{background:var(--primary-hover)}
+.camera-btn:active{transform:scale(.98)}
+.camera-btn .cam-icon{font-size:24px}
+.camera-btn input{display:none}
+
 .drop-zone{border:2px dashed var(--border);border-radius:var(--radius);
-  padding:48px 24px;text-align:center;cursor:pointer;transition:.2s;
+  padding:36px 20px;text-align:center;cursor:pointer;transition:.2s;
   background:#fafbfc}
 .drop-zone:hover,.drop-zone.dragover{border-color:var(--primary);background:var(--primary-light)}
-.drop-zone p{color:var(--muted);font-size:15px}
-.drop-zone .icon{font-size:40px;margin-bottom:8px;display:block}
+.drop-zone p{color:var(--muted);font-size:14px}
+.drop-zone .icon{font-size:36px;margin-bottom:6px;display:block}
 .drop-zone input{display:none}
-.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.row label{font-weight:500;min-width:80px;font-size:14px}
-select,textarea{font-size:14px;padding:8px 12px;border:1px solid var(--border);
-  border-radius:6px;background:var(--card)}
-textarea{width:100%;font-family:monospace;resize:vertical}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;
-  border-radius:6px;border:none;font-size:14px;font-weight:500;cursor:pointer;
-  transition:.2s}
+.or-divider{text-align:center;color:var(--muted);font-size:13px;margin:12px 0;
+  position:relative}
+.or-divider::before,.or-divider::after{content:'';position:absolute;top:50%;
+  width:calc(50% - 20px);height:1px;background:var(--border)}
+.or-divider::before{left:0}
+.or-divider::after{right:0}
+
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.row label{font-weight:500;min-width:70px;font-size:14px}
+select,textarea{font-size:16px;padding:10px 12px;border:1px solid var(--border);
+  border-radius:6px;background:var(--card);color:var(--text);
+  -webkit-appearance:none;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%236c757d' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+textarea{width:100%;font-family:monospace;resize:vertical;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:12px 20px;border-radius:8px;border:none;font-size:14px;font-weight:500;
+  cursor:pointer;transition:.2s;min-height:44px;-webkit-tap-highlight-color:transparent}
 .btn-primary{background:var(--primary);color:#fff}
 .btn-primary:hover{background:var(--primary-hover)}
 .btn-success{background:var(--success);color:#fff}
@@ -63,7 +101,8 @@ textarea{width:100%;font-family:monospace;resize:vertical}
 .btn-outline{background:none;border:1px solid var(--border);color:var(--text)}
 .btn-outline:hover{background:var(--bg)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.btn-group{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.btn:active{transform:scale(.97)}
+.btn-group{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:500}
 .badge-success{background:var(--success-light);color:var(--success)}
 .badge-warn{background:var(--warn-light);color:var(--warn)}
@@ -76,24 +115,60 @@ tr:hover td{background:#f1f5f9}
 .text-right{text-align:right}
 .text-muted{color:var(--muted)}
 .empty{text-align:center;padding:40px;color:var(--muted)}
-.status{padding:12px 16px;border-radius:6px;margin-bottom:16px;font-size:14px}
+.status{padding:12px 16px;border-radius:8px;margin-top:12px;font-size:14px}
 .status-success{background:var(--success-light);color:var(--success)}
 .status-warn{background:var(--warn-light);color:var(--warn)}
 .status-error{background:#fee2e2;color:var(--danger)}
 .loading{display:inline-block;width:16px;height:16px;border:2px solid var(--border);
-  border-top-color:var(--primary);border-radius:50%;animation:spin .6s linear infinite}
+  border-top-color:var(--primary);border-radius:50%;animation:spin .6s linear infinite;
+  vertical-align:middle;margin-right:6px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .counter{background:var(--primary-light);color:var(--primary);padding:2px 10px;
   border-radius:12px;font-size:13px;font-weight:600}
 .feedback-bar{position:fixed;bottom:0;left:0;right:0;background:var(--card);
-  border-top:1px solid var(--border);padding:12px;text-align:center;z-index:10}
-.feedback-bar a{color:var(--primary);text-decoration:none;font-size:14px}
-.overflow-x{overflow-x:auto}
+  border-top:1px solid var(--border);padding:10px 16px;padding-bottom:calc(10px + var(--safe-bottom));
+  text-align:center;z-index:10;font-size:13px}
+.feedback-bar a{color:var(--primary);text-decoration:none}
+.overflow-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* Mobile cards for invoices (instead of table) */
+.inv-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px;margin-bottom:10px}
+.inv-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.inv-card-number{font-weight:700;font-size:16px}
+.inv-card-row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;color:var(--muted)}
+.inv-card-row span:last-child{color:var(--text);font-weight:500}
+.inv-card-items{font-size:12px;color:var(--muted);margin-top:6px;padding-top:6px;border-top:1px solid var(--border)}
+.inv-card-actions{margin-top:8px;display:flex;justify-content:flex-end}
+
+/* Summary stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.stat{text-align:center;padding:10px 8px;background:var(--bg);border-radius:8px}
+.stat-label{font-size:12px;color:var(--muted);display:block}
+.stat-value{font-size:18px;font-weight:700;display:block;margin-top:2px}
+
+/* Install prompt */
+.install-prompt{background:var(--primary-light);border:1px solid var(--primary);
+  border-radius:var(--radius);padding:14px;margin-bottom:16px;display:none;
+  align-items:center;gap:12px;font-size:14px}
+.install-prompt button{white-space:nowrap}
+.install-prompt .dismiss{background:none;border:none;color:var(--muted);cursor:pointer;
+  padding:4px;font-size:18px;line-height:1;margin-left:auto}
+
 @media(max-width:600px){
   .container{padding:12px}
-  .tab{padding:10px 14px;font-size:13px}
+  header{padding:16px 0 12px}
+  header h1{font-size:22px}
   .card{padding:16px}
-  .drop-zone{padding:32px 16px}
+  .drop-zone{padding:24px 16px}
+  .btn-group{flex-direction:column}
+  .btn-group .btn{width:100%}
+  .desktop-table{display:none !important}
+  .mobile-cards{display:block !important}
+}
+@media(min-width:601px){
+  .mobile-cards{display:none !important}
+  .camera-section{display:none}
 }
 </style>
 </head>
@@ -105,6 +180,12 @@ tr:hover td{background:#f1f5f9}
     <p>記帳士文件助手 — 發票秒解、分錄秒出</p>
   </header>
 
+  <div class="install-prompt" id="install-prompt">
+    <span>將 DocRush 加到主畫面，像 App 一樣使用</span>
+    <button class="btn btn-primary" id="install-btn" style="padding:8px 16px;font-size:13px">安裝</button>
+    <button class="dismiss" id="install-dismiss">&times;</button>
+  </div>
+
   <div class="tabs">
     <button class="tab active" data-tab="invoice">發票解析</button>
     <button class="tab" data-tab="bank">銀行對帳單</button>
@@ -114,10 +195,21 @@ tr:hover td{background:#f1f5f9}
   <!-- 發票解析 -->
   <div id="invoice" class="panel active">
     <div class="card">
-      <h2>上傳發票照片</h2>
+      <h2>掃描發票</h2>
+
+      <!-- Mobile camera button -->
+      <div class="camera-section">
+        <button class="camera-btn" id="camera-btn">
+          <span class="cam-icon">📸</span> 拍照掃描發票
+          <input type="file" id="camera-input" accept="image/*" capture="environment">
+        </button>
+        <div class="or-divider">或從相簿選擇</div>
+      </div>
+
+      <!-- Drop zone (desktop primary, mobile secondary) -->
       <div class="drop-zone" id="photo-drop">
         <span class="icon">📷</span>
-        <p>拖放發票照片到這裡，或點擊選擇<br><small>支援 JPG、PNG，可一次多張</small></p>
+        <p>拖放發票照片，或點擊選擇<br><small>支援 JPG、PNG，可一次多張</small></p>
         <input type="file" id="photo-input" accept="image/*" multiple>
       </div>
       <div class="row" style="margin-top:12px">
@@ -131,12 +223,12 @@ tr:hover td{background:#f1f5f9}
     </div>
 
     <div class="card">
-      <h2>或直接貼上 QR Code 字串</h2>
-      <p class="text-muted" style="margin-bottom:8px;font-size:13px">如果你有條碼掃描器，把掃到的內容貼在這裡</p>
+      <h2>或貼上 QR Code 字串</h2>
+      <p class="text-muted" style="margin-bottom:8px;font-size:13px">用條碼掃描器掃到的內容可以貼在這裡</p>
       <textarea id="qr-input" rows="3" placeholder="貼上左側 QR Code 內容（77碼以上）..."></textarea>
-      <div class="btn-group">
-        <button class="btn btn-primary" id="parse-btn">解析</button>
-        <button class="btn btn-outline" id="sample-btn">試用範例資料</button>
+      <div class="btn-group" style="flex-direction:row">
+        <button class="btn btn-primary" id="parse-btn" style="flex:1">解析</button>
+        <button class="btn btn-outline" id="sample-btn">試用範例</button>
       </div>
       <div id="parse-status"></div>
     </div>
@@ -160,23 +252,25 @@ tr:hover td{background:#f1f5f9}
   <div id="result" class="panel">
     <div class="card">
       <h2>已解析的發票 <span id="inv-total" class="counter">0</span></h2>
+      <div id="invoice-stats"></div>
       <div id="invoice-table"></div>
+      <div id="invoice-cards"></div>
       <div class="btn-group" id="export-btns" style="display:none">
         <button class="btn btn-success" id="export-wenzhong">匯出文中格式 CSV</button>
         <button class="btn btn-success" id="export-digiwin">匯出鼎新格式 CSV</button>
         <button class="btn btn-outline" id="export-generic">匯出通用 CSV</button>
         <button class="btn btn-outline" id="export-vat">匯出 401 營業稅明細</button>
-        <button class="btn btn-outline" id="clear-btn" style="margin-left:auto">清除全部</button>
+        <button class="btn btn-outline" id="clear-btn" style="color:var(--danger)">清除全部</button>
       </div>
     </div>
   </div>
 </div>
 
 <div class="feedback-bar">
-  <span style="color:var(--muted);font-size:13px">覺得好用嗎？有什麼建議？</span>
-  <a href="https://github.com/shiftline-tw/docrush/discussions" style="margin-left:12px">到 GitHub 告訴我們</a>
-  <span style="color:var(--border);margin:0 8px">|</span>
-  <a href="https://shiftline-tw.github.io/docrush/" style="color:var(--muted);font-size:13px">官網</a>
+  <span style="color:var(--muted)">覺得好用嗎？</span>
+  <a href="https://github.com/shiftline-tw/docrush/discussions" style="margin-left:8px">到 GitHub 告訴我們</a>
+  <span style="color:var(--border);margin:0 6px">|</span>
+  <a href="https://shiftline-tw.github.io/docrush/" style="color:var(--muted)">官網</a>
 </div>
 
 <script>
@@ -204,14 +298,14 @@ function setupDrop(zoneId, inputId, handler) {
     e.preventDefault(); zone.classList.remove('dragover');
     handler(e.dataTransfer.files);
   });
-  input.addEventListener('change', () => handler(input.files));
+  input.addEventListener('change', () => { handler(input.files); input.value = ''; });
 }
 
-// Invoice photo upload
-setupDrop('photo-drop', 'photo-input', async files => {
+// Shared scan handler
+async function scanFiles(files) {
   const status = document.getElementById('scan-status');
   const dir = document.getElementById('scan-direction').value;
-  status.innerHTML = '<div class="status status-warn"><span class="loading"></span> 正在解析 ' + files.length + ' 張照片...</div>';
+  status.innerHTML = '<div class="status status-warn"><span class="loading"></span>正在解析 ' + files.length + ' 張照片...</div>';
 
   const form = new FormData();
   for (const f of files) form.append('file', f);
@@ -224,6 +318,7 @@ setupDrop('photo-drop', 'photo-input', async files => {
       data.invoices.forEach(inv => invoices.push(inv));
       updateInvoiceTable();
       status.innerHTML = '<div class="status status-success">成功解析 ' + data.count + ' 張發票（' + data.elapsed_ms + 'ms）</div>';
+      switchToTab('result');
     } else {
       const warns = data.warnings ? data.warnings.join('<br>') : '未偵測到 QR Code';
       status.innerHTML = '<div class="status status-error">' + warns + '</div>';
@@ -231,7 +326,19 @@ setupDrop('photo-drop', 'photo-input', async files => {
   } catch (e) {
     status.innerHTML = '<div class="status status-error">連線失敗: ' + e.message + '</div>';
   }
+}
+
+// Camera button (mobile)
+const cameraBtn = document.getElementById('camera-btn');
+const cameraInput = document.getElementById('camera-input');
+cameraBtn.addEventListener('click', () => cameraInput.click());
+cameraInput.addEventListener('change', () => {
+  if (cameraInput.files.length > 0) scanFiles(cameraInput.files);
+  cameraInput.value = '';
 });
+
+// Invoice photo upload (drop zone)
+setupDrop('photo-drop', 'photo-input', scanFiles);
 
 // QR string parse
 document.getElementById('parse-btn').addEventListener('click', async () => {
@@ -240,7 +347,7 @@ document.getElementById('parse-btn').addEventListener('click', async () => {
 
   const status = document.getElementById('parse-status');
   const dir = document.getElementById('scan-direction').value;
-  status.innerHTML = '<div class="status status-warn"><span class="loading"></span> 解析中...</div>';
+  status.innerHTML = '<div class="status status-warn"><span class="loading"></span>解析中...</div>';
 
   try {
     const res = await fetch(API + '/v1/parse', {
@@ -261,6 +368,7 @@ document.getElementById('parse-btn').addEventListener('click', async () => {
       updateInvoiceTable();
       status.innerHTML = '<div class="status status-success">解析成功！已加入結果</div>';
       document.getElementById('qr-input').value = '';
+      switchToTab('result');
     }
   } catch (e) {
     status.innerHTML = '<div class="status status-error">連線失敗: ' + e.message + '</div>';
@@ -271,7 +379,7 @@ document.getElementById('parse-btn').addEventListener('click', async () => {
 setupDrop('csv-drop', 'csv-input', async files => {
   const status = document.getElementById('bank-status');
   const result = document.getElementById('bank-result');
-  status.innerHTML = '<div class="status status-warn"><span class="loading"></span> 解析中...</div>';
+  status.innerHTML = '<div class="status status-warn"><span class="loading"></span>解析中...</div>';
 
   const form = new FormData();
   form.append('file', files[0]);
@@ -289,16 +397,17 @@ setupDrop('csv-drop', 'csv-input', async files => {
     });
 
     let html = '<div class="card"><h2>交易明細</h2>';
-    html += '<div style="display:flex;gap:16px;margin-bottom:12px;flex-wrap:wrap">';
-    html += '<div><span class="text-muted">總存入</span> <strong style="color:var(--success)">$' + totalIn.toLocaleString() + '</strong></div>';
-    html += '<div><span class="text-muted">總支出</span> <strong style="color:var(--danger)">$' + totalOut.toLocaleString() + '</strong></div>';
+    html += '<div class="stats">';
+    html += '<div class="stat"><span class="stat-label">總存入</span><span class="stat-value" style="color:var(--success)">$' + totalIn.toLocaleString() + '</span></div>';
+    html += '<div class="stat"><span class="stat-label">總支出</span><span class="stat-value" style="color:var(--danger)">$' + totalOut.toLocaleString() + '</span></div>';
+    html += '<div class="stat"><span class="stat-label">筆數</span><span class="stat-value">' + data.count + '</span></div>';
     html += '</div>';
     html += '<div class="overflow-x"><table><thead><tr>';
     html += '<th>日期</th><th>摘要</th><th class="text-right">支出</th><th class="text-right">存入</th><th class="text-right">餘額</th>';
     html += '</tr></thead><tbody>';
     data.transactions.forEach(t => {
       html += '<tr>';
-      html += '<td>' + t.date + '</td>';
+      html += '<td style="white-space:nowrap">' + t.date + '</td>';
       html += '<td>' + t.description + '</td>';
       html += '<td class="text-right">' + (t.debit ? '<span style="color:var(--danger)">$' + t.debit.toLocaleString() + '</span>' : '') + '</td>';
       html += '<td class="text-right">' + (t.credit ? '<span style="color:var(--success)">$' + t.credit.toLocaleString() + '</span>' : '') + '</td>';
@@ -312,9 +421,19 @@ setupDrop('csv-drop', 'csv-input', async files => {
   }
 });
 
+function switchToTab(name) {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+  const tab = document.querySelector('.tab[data-tab="' + name + '"]');
+  if (tab) tab.classList.add('active');
+  document.getElementById(name).classList.add('active');
+}
+
 // Invoice table update
 function updateInvoiceTable() {
-  const container = document.getElementById('invoice-table');
+  const tableContainer = document.getElementById('invoice-table');
+  const cardsContainer = document.getElementById('invoice-cards');
+  const statsContainer = document.getElementById('invoice-stats');
   const countEl = document.getElementById('inv-total');
   const countTab = document.getElementById('result-count');
   const btns = document.getElementById('export-btns');
@@ -325,7 +444,9 @@ function updateInvoiceTable() {
   btns.style.display = invoices.length > 0 ? 'flex' : 'none';
 
   if (invoices.length === 0) {
-    container.innerHTML = '<div class="empty">尚未解析任何發票<br><small>到「發票解析」上傳照片或貼字串</small></div>';
+    statsContainer.innerHTML = '';
+    tableContainer.innerHTML = '<div class="empty">尚未解析任何發票<br><small>到「發票解析」上傳照片或貼字串</small></div>';
+    cardsContainer.innerHTML = '';
     return;
   }
 
@@ -336,47 +457,79 @@ function updateInvoiceTable() {
     totalAmount += inv.total_amount;
   });
 
-  let html = '<div style="display:flex;gap:16px;margin-bottom:12px;flex-wrap:wrap">';
-  html += '<div><span class="text-muted">銷售額合計</span> <strong>$' + totalSales.toLocaleString() + '</strong></div>';
-  html += '<div><span class="text-muted">稅額合計</span> <strong>$' + totalTax.toLocaleString() + '</strong></div>';
-  html += '<div><span class="text-muted">含稅合計</span> <strong style="color:var(--primary)">$' + totalAmount.toLocaleString() + '</strong></div>';
-  html += '</div>';
+  // Stats
+  statsContainer.innerHTML = '<div class="stats">'
+    + '<div class="stat"><span class="stat-label">銷售額合計</span><span class="stat-value">$' + totalSales.toLocaleString() + '</span></div>'
+    + '<div class="stat"><span class="stat-label">稅額合計</span><span class="stat-value">$' + totalTax.toLocaleString() + '</span></div>'
+    + '<div class="stat"><span class="stat-label">含稅合計</span><span class="stat-value" style="color:var(--primary)">$' + totalAmount.toLocaleString() + '</span></div>'
+    + '</div>';
 
-  html += '<div class="overflow-x"><table><thead><tr>';
-  html += '<th></th><th>發票號碼</th><th>日期</th><th>賣方統編</th><th>買方統編</th>';
+  // Desktop table
+  let html = '<div class="desktop-table"><div class="overflow-x"><table><thead><tr>';
+  html += '<th>發票號碼</th><th>日期</th><th>賣方統編</th><th>買方統編</th>';
   html += '<th class="text-right">銷售額</th><th class="text-right">稅額</th><th class="text-right">含稅總額</th>';
-  html += '<th>進銷項</th><th>狀態</th>';
+  html += '<th>進銷項</th><th>狀態</th><th></th>';
   html += '</tr></thead><tbody>';
 
   invoices.forEach((inv, i) => {
     const dir = inv.direction === 'Input' ? '<span class="badge badge-success">進項</span>' : '<span class="badge badge-warn">銷項</span>';
     const hasIssue = inv.validation && inv.validation.length > 0;
-    const status = hasIssue
+    const statusBadge = hasIssue
       ? '<span class="badge badge-danger" title="' + inv.validation.map(v=>v.message).join('; ') + '">異常</span>'
       : '<span class="badge badge-success">正常</span>';
 
     html += '<tr>';
-    html += '<td><button class="btn btn-outline" style="padding:2px 8px;font-size:12px" onclick="removeInvoice(' + i + ')">刪除</button></td>';
     html += '<td><strong>' + inv.number + '</strong></td>';
-    html += '<td>' + inv.date + '</td>';
+    html += '<td style="white-space:nowrap">' + inv.date + '</td>';
     html += '<td>' + inv.seller_tax_id + '</td>';
     html += '<td>' + (inv.buyer_tax_id || '-') + '</td>';
     html += '<td class="text-right">$' + inv.sales_amount.toLocaleString() + '</td>';
     html += '<td class="text-right">$' + inv.tax_amount.toLocaleString() + '</td>';
     html += '<td class="text-right"><strong>$' + inv.total_amount.toLocaleString() + '</strong></td>';
     html += '<td>' + dir + '</td>';
-    html += '<td>' + status + '</td>';
+    html += '<td>' + statusBadge + '</td>';
+    html += '<td><button class="btn btn-outline" style="padding:4px 10px;font-size:12px" onclick="removeInvoice(' + i + ')">刪除</button></td>';
     html += '</tr>';
 
     if (inv.items && inv.items.length > 0) {
-      html += '<tr><td></td><td colspan="9" style="padding:4px 10px;font-size:12px;color:var(--muted)">';
+      html += '<tr><td colspan="10" style="padding:4px 10px;font-size:12px;color:var(--muted)">';
       html += inv.items.map(it => it.name + ' x' + it.quantity + ' @$' + it.unit_price).join('、');
       html += '</td></tr>';
     }
   });
 
-  html += '</tbody></table></div>';
-  container.innerHTML = html;
+  html += '</tbody></table></div></div>';
+  tableContainer.innerHTML = html;
+
+  // Mobile cards
+  let cards = '<div class="mobile-cards">';
+  invoices.forEach((inv, i) => {
+    const dir = inv.direction === 'Input' ? '<span class="badge badge-success">進項</span>' : '<span class="badge badge-warn">銷項</span>';
+    const hasIssue = inv.validation && inv.validation.length > 0;
+    const statusBadge = hasIssue
+      ? '<span class="badge badge-danger">異常</span>'
+      : '<span class="badge badge-success">正常</span>';
+
+    cards += '<div class="inv-card">';
+    cards += '<div class="inv-card-header"><span class="inv-card-number">' + inv.number + '</span>' + dir + ' ' + statusBadge + '</div>';
+    cards += '<div class="inv-card-row"><span>日期</span><span>' + inv.date + '</span></div>';
+    cards += '<div class="inv-card-row"><span>賣方統編</span><span>' + inv.seller_tax_id + '</span></div>';
+    if (inv.buyer_tax_id) cards += '<div class="inv-card-row"><span>買方統編</span><span>' + inv.buyer_tax_id + '</span></div>';
+    cards += '<div class="inv-card-row"><span>銷售額</span><span>$' + inv.sales_amount.toLocaleString() + '</span></div>';
+    cards += '<div class="inv-card-row"><span>稅額</span><span>$' + inv.tax_amount.toLocaleString() + '</span></div>';
+    cards += '<div class="inv-card-row"><span>含稅總額</span><span style="font-size:15px;color:var(--primary);font-weight:700">$' + inv.total_amount.toLocaleString() + '</span></div>';
+
+    if (inv.items && inv.items.length > 0) {
+      cards += '<div class="inv-card-items">';
+      cards += inv.items.map(it => it.name + ' x' + it.quantity + ' @$' + it.unit_price).join('、');
+      cards += '</div>';
+    }
+
+    cards += '<div class="inv-card-actions"><button class="btn btn-outline" style="padding:6px 14px;font-size:12px" onclick="removeInvoice(' + i + ')">刪除</button></div>';
+    cards += '</div>';
+  });
+  cards += '</div>';
+  cardsContainer.innerHTML = cards;
 }
 
 function removeInvoice(i) {
@@ -396,10 +549,12 @@ async function downloadExport(url, body, filename) {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = filename;
+    document.body.appendChild(a);
     a.click();
+    document.body.removeChild(a);
     URL.revokeObjectURL(a.href);
   } catch (e) {
-    alert('匯出失敗: ' + e.message);
+    document.getElementById('scan-status').innerHTML = '<div class="status status-error">匯出失敗: ' + e.message + '</div>';
   }
 }
 
@@ -424,6 +579,31 @@ document.getElementById('sample-btn').addEventListener('click', () => {
   document.getElementById('qr-input').value = 'AB112233441150831999900000144000001540000000004595252ydXZt4LAN1UHN/j1juVcRA==:**********:2:2:1:飲料:1:160:文具:1:164';
   document.getElementById('parse-btn').click();
 });
+
+// PWA install prompt
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('install-prompt').style.display = 'flex';
+});
+
+document.getElementById('install-btn').addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('install-prompt').style.display = 'none';
+});
+
+document.getElementById('install-dismiss').addEventListener('click', () => {
+  document.getElementById('install-prompt').style.display = 'none';
+});
+
+// Service worker
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
 
 // Init
 updateInvoiceTable();

@@ -16,6 +16,10 @@ pub struct AppState {}
 pub fn router() -> Router<Arc<AppState>> {
     Router::new()
         .route("/", get(index_page))
+        .route("/manifest.json", get(manifest_json))
+        .route("/sw.js", get(service_worker))
+        .route("/icon.svg", get(icon_svg))
+        .route("/icon-maskable.svg", get(icon_maskable_svg))
         .route("/v1/scan", post(scan_invoice))
         .route("/v1/parse", post(parse_qr_string))
         .route("/v1/bank", post(parse_bank_csv))
@@ -26,6 +30,34 @@ pub fn router() -> Router<Arc<AppState>> {
 
 async fn index_page() -> Html<&'static str> {
     Html(include_str!("../../static/index.html"))
+}
+
+async fn manifest_json() -> impl IntoResponse {
+    (
+        [("content-type", "application/manifest+json")],
+        include_str!("../../static/manifest.json"),
+    )
+}
+
+async fn service_worker() -> impl IntoResponse {
+    (
+        [("content-type", "application/javascript")],
+        include_str!("../../static/sw.js"),
+    )
+}
+
+async fn icon_svg() -> impl IntoResponse {
+    (
+        [("content-type", "image/svg+xml")],
+        include_str!("../../static/icon.svg"),
+    )
+}
+
+async fn icon_maskable_svg() -> impl IntoResponse {
+    (
+        [("content-type", "image/svg+xml")],
+        include_str!("../../static/icon-maskable.svg"),
+    )
 }
 
 #[derive(Deserialize)]

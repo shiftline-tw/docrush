@@ -1,0 +1,26 @@
+{
+  "name": "DocRush - 記帳士文件助手",
+  "short_name": "DocRush",
+  "description": "發票 QR Code 掃描、銀行對帳單解析、會計分錄匯出",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f9fa",
+  "theme_color": "#2563eb",
+  "lang": "zh-TW",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
