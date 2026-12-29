@@ -7,9 +7,10 @@ use axum::Router;
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 
-use crate::bank;
+use crate::bank::{self, BankTransaction};
 use crate::export;
 use crate::invoice::{self, Invoice, TaxDirection, TaxType};
+use crate::reconcile;
 
 pub struct AppState {}
 
@@ -25,6 +26,9 @@ pub fn router() -> Router<Arc<AppState>> {
         .route("/v1/bank", post(parse_bank_csv))
         .route("/v1/export/accounting", post(export_accounting))
         .route("/v1/export/vat", post(export_vat))
+        .route("/v1/export/accounting/xlsx", post(export_accounting_xlsx))
+        .route("/v1/reconcile", post(reconcile_handler))
+        .route("/v1/export/reconcile/xlsx", post(export_reconcile_xlsx))
         .route("/health", get(|| async { "ok" }))
 }
 
@@ -282,6 +286,67 @@ async fn export_vat(
             [
                 ("content-type", "text/csv; charset=utf-8"),
                 ("content-disposition", "attachment; filename=\"vat_details.csv\""),
+            ],
+            buf,
+        ),
+        Err(e) => (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            [("content-type", "text/plain; charset=utf-8"), ("content-disposition", "")],
+            format!("匯出失敗: {e}").into_bytes(),
+        ),
+    }
+}
+
+async fn export_accounting_xlsx(
+    Query(params): Query<ExportParams>,
+    Json(invoices): Json<Vec<Invoice>>,
+) -> impl IntoResponse {
+    let system = match params.system.as_deref() {
+        Some("wenzhong") | Some("文中") => export::System::WenZhong,
+        Some("digiwin") | Some("鼎新") => export::System::Digiwin,
+        _ => export::System::Generic,
+    };
+
+    match export::export_accounting_xlsx(&invoices, system) {
+        Ok(buf) => (
+            StatusCode::OK,
+            [
+                ("content-type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
+                ("content-disposition", "attachment; filename=\"entries.xlsx\""),
+            ],
+            buf,
+        ),
+        Err(e) => (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            [("content-type", "text/plain; charset=utf-8"), ("content-disposition", "")],
+            format!("匯出失敗: {e}").into_bytes(),
+        ),
+    }
+}
+
+#[derive(Deserialize)]
+struct ReconcileRequest {
+    transactions: Vec<BankTransaction>,
+    invoices: Vec<Invoice>,
+}
+
+async fn reconcile_handler(
+    Json(req): Json<ReconcileRequest>,
+) -> Json<reconcile::ReconcileResult> {
+    Json(reconcile::reconcile(&req.transactions, &req.invoices))
+}
+
+async fn export_reconcile_xlsx(
+    Json(req): Json<ReconcileRequest>,
+) -> impl IntoResponse {
+    let result = reconcile::reconcile(&req.transactions, &req.invoices);
+
+    match export::export_reconciliation_xlsx(&result) {
+        Ok(buf) => (
+            StatusCode::OK,
+            [
+                ("content-type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
+                ("content-disposition", "attachment; filename=\"reconciliation.xlsx\""),
             ],
             buf,
         ),
