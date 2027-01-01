@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocRush — Free Taiwan Invoice Parser for Bookkeepers</title>
+<meta name="description" content="Free open-source Taiwan invoice parser. Scan e-invoice QR codes, auto-reconcile bank statements with subset-sum algorithm, export accounting entries to CSV/Excel. Built with Rust.">
+<meta name="keywords" content="Taiwan invoice parser,e-invoice QR code,統一發票,bookkeeper,accounting,bank reconciliation,Rust,open source,free">
+<link rel="canonical" href="https://shiftline-tw.github.io/docrush/en/">
+<link rel="alternate" hreflang="zh-Hant" href="https://shiftline-tw.github.io/docrush/">
+<link rel="alternate" hreflang="en" href="https://shiftline-tw.github.io/docrush/en/">
+<link rel="alternate" hreflang="x-default" href="https://shiftline-tw.github.io/docrush/">
+<meta property="og:title" content="DocRush — Free Taiwan Invoice Parser">
+<meta property="og:description" content="Scan e-invoice QR codes, reconcile bank statements, export accounting entries. Free & open source.">
+<meta property="og:url" content="https://shiftline-tw.github.io/docrush/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#fff;--fg:#1a1a2e;--fg-muted:#64748b;--accent:#2563eb;--card-bg:#f7f8fa;--border:#e2e8f0}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--fg:#f1f5f9;--fg-muted:#94a3b8;--accent:#60a5fa;--card-bg:#1e293b;--border:#334155;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f172a;--fg:#f1f5f9;--fg-muted:#94a3b8;--accent:#60a5fa;--card-bg:#1e293b;--border:#334155;color-scheme:dark}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.7;margin:0;padding:2rem max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:2rem;font-weight:800;margin-bottom:.3rem}
+h2{font-size:1.3rem;font-weight:600;margin-top:2.5rem;color:var(--accent)}
+p{margin:.8rem 0}
+a{color:var(--accent)}
+code{background:var(--card-bg);padding:.15rem .4rem;border-radius:4px;font-size:.9rem}
+pre{background:var(--card-bg);padding:1rem;border-radius:8px;overflow-x:auto;font-size:.9rem}
+pre code{background:none;padding:0}
+table{width:100%;border-collapse:collapse;margin:1rem 0}
+th,td{text-align:left;padding:.6rem;border:1px solid var(--border)}
+th{background:var(--card-bg);font-weight:600}
+.badge{display:inline-block;background:var(--accent);color:#fff;padding:.3rem .8rem;border-radius:50px;font-size:.8rem;font-weight:600;margin-bottom:1rem}
+.cta{background:var(--accent);color:#fff;padding:.8rem 1.8rem;border-radius:8px;text-decoration:none;display:inline-block;font-weight:600;margin:.5rem .5rem 0 0}
+.cta-secondary{background:var(--card-bg);color:var(--fg);border:1px solid var(--border)}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.5rem 0}
+.feature{background:var(--card-bg);border-radius:8px;padding:1.2rem;border:1px solid var(--border)}
+.feature h3{margin:0 0 .3rem;font-size:1rem}
+.feature p{margin:0;font-size:.9rem;color:var(--fg-muted)}
+.lang{font-size:.85rem;color:var(--fg-muted);margin-bottom:2rem}
+.updated{font-size:.8rem;color:var(--fg-muted);margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="lang"><a href="../">中文版</a> | English</div>
+
+<div class="badge">Free & Open Source</div>
+<h1>DocRush</h1>
+<p style="font-size:1.15rem;color:var(--fg-muted)">A Rust-based Taiwan e-invoice parser for bookkeepers. Scan QR codes, reconcile bank statements, export accounting entries — all offline, all free.</p>
+
+<a href="https://docrush-xcf6.onrender.com" class="cta" target="_blank">Try Online Demo</a>
+<a href="https://github.com/shiftline-tw/docrush" class="cta cta-secondary">GitHub</a>
+
+<h2>Features</h2>
+<div class="features">
+<div class="feature">
+<h3>Invoice QR Scanning</h3>
+<p>Parse Taiwan MOF e-invoice QR codes from photos or barcode strings. Supports spec v1.9.</p>
+</div>
+<div class="feature">
+<h3>Bank Reconciliation</h3>
+<p>Auto-match bank transactions to invoices. Detects merged payments using subset-sum algorithm.</p>
+</div>
+<div class="feature">
+<h3>Accounting Export</h3>
+<p>Export journal entries for WenZhong (~80% market share), Digiwin, or generic CSV/Excel.</p>
+</div>
+<div class="feature">
+<h3>Mobile PWA</h3>
+<p>Scan invoices from your phone camera. Add to home screen for app-like experience.</p>
+</div>
+<div class="feature">
+<h3>REST API</h3>
+<p>Full JSON API — scan, parse, reconcile, and export via HTTP endpoints.</p>
+</div>
+<div class="feature">
+<h3>Privacy-First</h3>
+<p>100% offline processing. Desktop version never contacts external servers. ~3MB binary.</p>
+</div>
+</div>
+
+<h2>Install</h2>
+<pre><code># Homebrew (macOS)
+brew tap shiftline-tw/tap && brew install docrush
+
+# Cargo (all platforms)
+cargo install docrush
+
+# Or use the online demo — no install needed
+# https://docrush-xcf6.onrender.com</code></pre>
+
+<h2>Quick Start</h2>
+<pre><code># Scan invoice photos
+docrush scan invoices/*.jpg --direction input -o invoices.json
+
+# Parse a QR string directly
+docrush parse "AB12345678113083100001234000003E8..."
+
+# Export accounting entries for WenZhong
+docrush export invoices.json --system wenzhong -o entries.csv
+
+# Bank reconciliation (web UI)
+docrush bank statement.csv -o transactions.json
+docrush serve  # opens http://localhost:3000</code></pre>
+
+<h2>How the QR Code Parser Works</h2>
+<table>
+<tr><th>Field</th><th>Encoding</th><th>Example</th></tr>
+<tr><td>Invoice number</td><td>2 letters + 8 digits</td><td>AB12345678</td></tr>
+<tr><td>Date</td><td>ROC year (+ 1911 = CE)</td><td>1130831 = 2024-08-31</td></tr>
+<tr><td>Sales amount</td><td>8-char hex</td><td>000003E8 = NT$1,000</td></tr>
+<tr><td>Tax</td><td>8-char hex</td><td>00000032 = NT$50</td></tr>
+<tr><td>Buyer tax ID</td><td>8-digit (weighted checksum)</td><td>12345678</td></tr>
+<tr><td>Seller tax ID</td><td>8-digit (weighted checksum)</td><td>87654321</td></tr>
+<tr><td>Line items</td><td>Base64-encoded</td><td>Product names, quantities, prices</td></tr>
+</table>
+
+<h2>REST API Endpoints</h2>
+<table>
+<tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+<tr><td>POST</td><td><code>/v1/scan</code></td><td>Scan invoice photo</td></tr>
+<tr><td>POST</td><td><code>/v1/parse</code></td><td>Parse QR string</td></tr>
+<tr><td>POST</td><td><code>/v1/reconcile</code></td><td>Bank reconciliation (JSON)</td></tr>
+<tr><td>POST</td><td><code>/v1/export/accounting/xlsx</code></td><td>Export accounting Excel</td></tr>
+<tr><td>POST</td><td><code>/v1/export/reconcile/xlsx</code></td><td>Export reconciliation Excel</td></tr>
+</table>
+
+<h2>Links</h2>
+<p>
+<a href="https://github.com/shiftline-tw/docrush">GitHub</a> &middot;
+<a href="https://crates.io/crates/docrush">crates.io</a> &middot;
+<a href="https://docs.rs/docrush">docs.rs</a> &middot;
+<a href="https://github.com/shiftline-tw/docrush/wiki">Wiki</a> &middot;
+<a href="https://github.com/shiftline-tw/docrush/discussions">Discussions</a>
+</p>
+
+<p class="updated">Last updated: 2027-01-01 &middot; v0.3.0 &middot; MIT License &middot; <a href="../">中文版</a></p>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DocRush","applicationCategory":"BusinessApplication","operatingSystem":"macOS, Windows, Linux, Web","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"description":"Free open-source Taiwan invoice parser. Scan e-invoice QR codes, auto-reconcile bank statements, export accounting entries.","url":"https://shiftline-tw.github.io/docrush/en/","downloadUrl":"https://github.com/shiftline-tw/docrush/releases/latest","softwareVersion":"0.3.0","author":{"@type":"Organization","name":"ShiftLine"}}
+</script>
+</body>
+</html>
