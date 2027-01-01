@@ -11,12 +11,15 @@
   <a href="https://github.com/shiftline-tw/docrush/releases/latest"><img src="https://img.shields.io/github/v/release/shiftline-tw/docrush?color=blue" alt="Release"></a>
   <a href="https://github.com/shiftline-tw/docrush/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License"></a>
   <a href="https://docrush-xcf6.onrender.com"><img src="https://img.shields.io/badge/demo-線上試用-orange" alt="Demo"></a>
+  <a href="https://crates.io/crates/docrush"><img src="https://img.shields.io/crates/v/docrush?color=e6522c" alt="crates.io"></a>
+  <a href="https://docs.rs/docrush"><img src="https://img.shields.io/docsrs/docrush" alt="docs.rs"></a>
 </p>
 
 <p align="center">
   <a href="https://shiftline-tw.github.io/docrush/">官網</a> ·
   <a href="https://docrush-xcf6.onrender.com">線上試用</a> ·
-  <a href="https://github.com/shiftline-tw/docrush/releases/latest">下載</a>
+  <a href="https://github.com/shiftline-tw/docrush/releases/latest">下載</a> ·
+  <a href="https://crates.io/crates/docrush">crates.io</a>
 </p>
 
 ---
