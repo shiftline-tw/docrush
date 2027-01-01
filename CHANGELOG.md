@@ -2,6 +2,22 @@
 
 所有重要的版本變更都會記錄在這個檔案中。
 
+## [0.3.0] - 2027-01-01
+
+### 新增
+- 銀行-發票核對功能（自動配對交易與發票）
+- 合併付款偵測（subset-sum 演算法，多張發票加總 = 單筆入帳）
+- 多重配對候選列表（金額相同多種組合時標記待確認）
+- Excel 匯出：會計分錄 `.xlsx`
+- Excel 匯出：核對報表 `.xlsx`（5 個工作表：已核對、待確認、未核對交易、未核對發票、摘要）
+- REST API：`POST /v1/reconcile`（核對 JSON）
+- REST API：`POST /v1/export/reconcile/xlsx`（核對報表下載）
+- REST API：`POST /v1/export/accounting/xlsx`（分錄 Excel 下載）
+
+### 改善
+- 會計分錄匯出支援 CSV 和 Excel 雙格式
+- 相容性表格更新（文中/鼎新/通用均支援 CSV + Excel）
+
 ## [0.2.0] - 2026-12-22
 
 ### 新增

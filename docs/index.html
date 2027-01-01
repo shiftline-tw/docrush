@@ -597,5 +597,20 @@ window.addEventListener('scroll',()=>{
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "如何用 DocRush 掃描統一發票匯出會計分錄",
+  "description": "三步驟完成發票掃描到會計分錄匯出",
+  "totalTime": "PT5M",
+  "tool": [{"@type": "HowToTool", "name": "DocRush"}],
+  "step": [
+    {"@type": "HowToStep", "position": 1, "name": "安裝 DocRush", "text": "用 Homebrew 安裝：brew tap shiftline-tw/tap && brew install docrush。或用 cargo install docrush。或直接打開線上版 docrush-xcf6.onrender.com。"},
+    {"@type": "HowToStep", "position": 2, "name": "掃描發票", "text": "執行 docrush scan invoice.jpg 掃描發票照片，或用 Web 介面拖放照片。系統自動辨識發票號碼、日期、金額、統編、品項。"},
+    {"@type": "HowToStep", "position": 3, "name": "匯出會計分錄", "text": "執行 docrush export invoices.json --system wenzhong -o entries.csv 匯出文中資訊格式。也支援鼎新和通用 CSV/Excel 格式。"}
+  ]
+}
+</script>
 </body>
 </html>
