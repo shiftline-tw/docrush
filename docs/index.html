@@ -21,6 +21,9 @@
 <meta name="twitter:title" content="DocRush — 免費的台灣發票解析工具">
 <meta name="twitter:description" content="手機拍照掃發票、一鍵匯出分錄。電腦手機都能用，只有 3MB，永久免費。">
 <link rel="canonical" href="https://shiftline-tw.github.io/docrush/">
+<link rel="alternate" hreflang="zh-Hant" href="https://shiftline-tw.github.io/docrush/">
+<link rel="alternate" hreflang="en" href="https://github.com/shiftline-tw/docrush">
+<link rel="alternate" hreflang="x-default" href="https://shiftline-tw.github.io/docrush/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
@@ -504,6 +507,14 @@ footer a{color:var(--fg-muted)}
         <div class="faq-q">事務所多人用，授權有限制嗎？</div>
         <div class="faq-a">完全沒限制。MIT 授權不限人數，也可以部署在內部伺服器上讓同事共用。</div>
       </div>
+      <div class="faq-item">
+        <div class="faq-q">可以自動對銀行帳嗎？</div>
+        <div class="faq-a">可以。v0.3.0 新增銀行核對功能，自動配對銀行交易與發票，還能偵測合併付款（多張發票加總 = 單筆入帳）。核對結果可匯出 Excel 報表。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">支援匯出 Excel 嗎？</div>
+        <div class="faq-a">支援。會計分錄和核對報表都能直接匯出 .xlsx 格式，包含已核對、待確認、未核對等分頁。</div>
+      </div>
     </div>
   </div>
 </section>
@@ -580,7 +591,9 @@ window.addEventListener('scroll',()=>{
     {"@type": "Question", "name": "匯出的 CSV 可以直接匯入文中資訊嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。匯出格式完全對應文中資訊和鼎新的匯入規格，下載後直接匯入。"}},
     {"@type": "Question", "name": "手機能用嗎？", "acceptedAnswer": {"@type": "Answer", "text": "能。用手機瀏覽器打開線上版，點拍照掃描發票就能用相機掃描。可加到主畫面當 App。"}},
     {"@type": "Question", "name": "需要安裝什麼？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。桌面版下載直接執行，只有 3MB。手機版打開網址就能用。"}},
-    {"@type": "Question", "name": "事務所多人使用有限制嗎？", "acceptedAnswer": {"@type": "Answer", "text": "完全沒限制。MIT 授權不限人數，也可部署在內部伺服器上共用。"}}
+    {"@type": "Question", "name": "事務所多人使用有限制嗎？", "acceptedAnswer": {"@type": "Answer", "text": "完全沒限制。MIT 授權不限人數，也可部署在內部伺服器上共用。"}},
+    {"@type": "Question", "name": "可以自動對銀行帳嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。自動配對銀行交易與發票，偵測合併付款，核對結果可匯出 Excel 報表。"}},
+    {"@type": "Question", "name": "支援匯出 Excel 嗎？", "acceptedAnswer": {"@type": "Answer", "text": "支援。會計分錄和核對報表都能直接匯出 .xlsx 格式，包含已核對、待確認、未核對等分頁。"}}
   ]
 }
 </script>
