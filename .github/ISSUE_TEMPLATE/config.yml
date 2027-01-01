@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 功能許願 / Feature Request Discussion
+    url: https://github.com/shiftline-tw/docrush/discussions/2
+    about: 想要什麼功能？到 Discussion 留言討論
+  - name: 使用教學 / Tutorials
+    url: https://github.com/shiftline-tw/docrush/wiki
+    about: 安裝、使用、銀行核對、Excel 匯出教學
+  - name: 線上試用 / Try Online
+    url: https://docrush-xcf6.onrender.com
+    about: 免安裝，直接在瀏覽器使用
