@@ -1,0 +1,82 @@
+# DocRush
+
+> Free, open-source Taiwan invoice parser for bookkeepers (記帳士).
+
+DocRush parses Taiwan electronic invoice (統一發票) QR codes following the Ministry of Finance specification v1.9, exports accounting journal entries, and reconciles bank statements against invoices.
+
+## Key Facts
+
+- License: MIT (free forever, including commercial use)
+- Language: Rust
+- Privacy: 100% offline processing, data never uploaded
+- Size: ~3MB binary
+- Speed: < 1ms per invoice parse
+- Current version: 0.3.0
+
+## Features
+
+- Scan invoice QR codes from photos (JPG/PNG)
+- Parse QR code strings from barcode scanners
+- Export accounting entries for 文中資訊 (~80% market share), 鼎新 Digiwin, and generic CSV/Excel
+- Bank statement CSV import and parsing
+- Bank-invoice reconciliation with merged payment detection (subset-sum algorithm)
+- Reconciliation Excel report (5 sheets: matched, ambiguous, unmatched transactions, unmatched invoices, summary)
+- Mobile PWA support
+- REST API server
+- CLI tool
+
+## Install
+
+- Homebrew (macOS): `brew tap shiftline-tw/tap && brew install docrush`
+- Cargo: `cargo install docrush`
+- Online (no install): https://docrush-xcf6.onrender.com
+- Binary downloads: https://github.com/shiftline-tw/docrush/releases/latest
+
+## Supported Accounting Systems
+
+| System | Market Share | Export Format |
+|--------|-------------|---------------|
+| 文中資訊 | ~80% | CSV, Excel |
+| 鼎新 Digiwin | ~10% | CSV, Excel |
+| Generic | ~10% | CSV, Excel |
+
+## Taiwan Invoice QR Code Format
+
+The QR code follows the Ministry of Finance (財政部) electronic invoice specification v1.9:
+- 77-character fixed prefix containing invoice number, ROC date, hex-encoded amounts, buyer/seller tax IDs
+- ROC calendar: ROC year + 1911 = Western year (e.g., 113 = 2024)
+- Amounts encoded as 8-digit hexadecimal (e.g., 000003E8 = NT$1,000)
+- Base64-encoded item details after the prefix
+
+## Bank Reconciliation Algorithm
+
+DocRush uses a subset-sum algorithm to detect merged payments:
+1. Groups invoices by direction (output invoices → bank credits, input invoices → bank debits)
+2. For each unmatched bank transaction, searches for invoice combinations whose total equals the transaction amount
+3. Single match → confirmed; multiple matches → ambiguous (flagged for review); no match → unmatched
+
+## Links
+
+- Homepage: https://shiftline-tw.github.io/docrush/
+- GitHub: https://github.com/shiftline-tw/docrush
+- Online Demo: https://docrush-xcf6.onrender.com
+- crates.io: https://crates.io/crates/docrush
+- docs.rs: https://docs.rs/docrush
+- Wiki: https://github.com/shiftline-tw/docrush/wiki
+
+## FAQ
+
+Q: Is DocRush really free?
+A: Yes. MIT open-source license, no trial period, no feature limits, no hidden costs.
+
+Q: Does it upload invoice data?
+A: No. Desktop version is 100% offline. Online version does not store data.
+
+Q: What invoice formats are supported?
+A: Taiwan Ministry of Finance electronic invoice QR code specification v1.9.
+
+Q: Can it do bank reconciliation?
+A: Yes. v0.3.0 added automatic bank-invoice matching with merged payment detection.
+
+Q: Does it export Excel?
+A: Yes. Both accounting entries and reconciliation reports export as .xlsx files.

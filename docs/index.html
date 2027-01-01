@@ -535,6 +535,28 @@ footer a{color:var(--fg-muted)}
   </div>
 </section>
 
+<!-- Tutorials -->
+<section style="background:var(--bg-alt)">
+  <div class="container" style="text-align:center">
+    <h2 class="section-title">深入教學</h2>
+    <p class="section-sub">按功能閱讀詳細教學，快速上手 DocRush。</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;max-width:720px;margin:1.5rem auto 0">
+      <a href="invoice-scanner.html" style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius);padding:1.5rem;text-decoration:none;color:var(--fg);text-align:left">
+        <strong style="font-size:1.05rem">發票掃描教學</strong>
+        <p style="color:var(--fg-muted);font-size:.9rem;margin-top:.3rem">QR Code 掃描、欄位辨識、技術規格</p>
+      </a>
+      <a href="bank-reconciliation.html" style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius);padding:1.5rem;text-decoration:none;color:var(--fg);text-align:left">
+        <strong style="font-size:1.05rem">銀行核對教學</strong>
+        <p style="color:var(--fg-muted);font-size:.9rem;margin-top:.3rem">自動對帳、合併付款偵測、Excel 報表</p>
+      </a>
+      <a href="wenzhong-export.html" style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius);padding:1.5rem;text-decoration:none;color:var(--fg);text-align:left">
+        <strong style="font-size:1.05rem">文中資訊匯入教學</strong>
+        <p style="color:var(--fg-muted);font-size:.9rem;margin-top:.3rem">三步驟匯出文中格式的會計分錄</p>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- Footer -->
 <footer>
   <div class="container">
@@ -546,7 +568,8 @@ footer a{color:var(--fg-muted)}
       &nbsp;&middot;&nbsp;
       <a href="mailto:shiftline.tw+github@gmail.com">聯繫我們</a>
     </p>
-    <p style="margin-top:.5rem">&copy; 2026 ShiftLine. MIT License.</p>
+    <p style="margin-top:.5rem">&copy; 2026-2027 ShiftLine. MIT License.</p>
+    <p style="margin-top:.3rem;font-size:.8rem;color:var(--fg-muted)">最後更新：2027-01-01 &middot; v0.3.0</p>
   </div>
 </footer>
 
@@ -609,6 +632,16 @@ window.addEventListener('scroll',()=>{
     {"@type": "HowToStep", "position": 1, "name": "安裝 DocRush", "text": "用 Homebrew 安裝：brew tap shiftline-tw/tap && brew install docrush。或用 cargo install docrush。或直接打開線上版 docrush-xcf6.onrender.com。"},
     {"@type": "HowToStep", "position": 2, "name": "掃描發票", "text": "執行 docrush scan invoice.jpg 掃描發票照片，或用 Web 介面拖放照片。系統自動辨識發票號碼、日期、金額、統編、品項。"},
     {"@type": "HowToStep", "position": 3, "name": "匯出會計分錄", "text": "執行 docrush export invoices.json --system wenzhong -o entries.csv 匯出文中資訊格式。也支援鼎新和通用 CSV/Excel 格式。"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "ShiftLine", "item": "https://github.com/shiftline-tw"},
+    {"@type": "ListItem", "position": 2, "name": "DocRush", "item": "https://shiftline-tw.github.io/docrush/"}
   ]
 }
 </script>

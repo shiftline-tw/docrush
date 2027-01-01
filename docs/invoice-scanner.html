@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免費統一發票掃描工具 — DocRush 發票 QR Code 掃描</title>
+<meta name="description" content="免費掃描統一發票 QR Code，自動辨識發票號碼、日期、金額、統編、品項。手機拍照即可使用，不需安裝 App。記帳士必備工具。">
+<meta name="keywords" content="統一發票掃描,發票QR Code,發票掃描器,免費發票工具,記帳士工具,發票辨識,電子發票">
+<link rel="canonical" href="https://shiftline-tw.github.io/docrush/invoice-scanner.html">
+<meta property="og:title" content="免費統一發票掃描工具 — DocRush">
+<meta property="og:description" content="手機拍照掃描統一發票 QR Code，自動辨識所有欄位。免費、離線、不需安裝。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+:root{--bg:#fff;--fg:#1a1a2e;--fg-muted:#64748b;--accent:#2563eb;--card-bg:#f7f8fa;--border:#e2e8f0}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--fg:#f1f5f9;--fg-muted:#94a3b8;--accent:#60a5fa;--card-bg:#1e293b;--border:#334155;color-scheme:dark}}
+body{font-family:'Noto Sans TC',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.8;margin:0;padding:2rem max(20px,env(safe-area-inset-left,0px))}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:1.8rem;margin-bottom:.5rem}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:2px solid var(--accent);padding-bottom:.3rem;display:inline-block}
+p{margin:.8rem 0}
+table{width:100%;border-collapse:collapse;margin:1rem 0}
+th,td{text-align:left;padding:.6rem;border:1px solid var(--border)}
+th{background:var(--card-bg)}
+code{background:var(--card-bg);padding:.15rem .4rem;border-radius:4px;font-size:.9rem}
+pre{background:var(--card-bg);padding:1rem;border-radius:8px;overflow-x:auto;font-size:.9rem}
+pre code{background:none;padding:0}
+a{color:var(--accent)}
+.breadcrumb{font-size:.85rem;color:var(--fg-muted);margin-bottom:1.5rem}
+.cta{background:var(--accent);color:#fff;padding:.8rem 1.5rem;border-radius:8px;text-decoration:none;display:inline-block;margin-top:1rem}
+.updated{font-size:.8rem;color:var(--fg-muted);margin-top:2rem}
+.feature{display:flex;gap:1rem;align-items:start;margin:1rem 0;padding:1rem;background:var(--card-bg);border-radius:8px}
+.feature-icon{font-size:1.5rem;flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="breadcrumb"><a href="./">DocRush</a> &rsaquo; 發票掃描</div>
+
+<h1>免費統一發票掃描工具</h1>
+<p>DocRush 可以掃描統一發票 QR Code，自動辨識發票號碼、日期、金額、統編、品項明細。支援手機拍照和桌面上傳，完全免費、完全離線。</p>
+
+<h2>支援的掃描方式</h2>
+
+<div class="feature">
+<div class="feature-icon">📱</div>
+<div><strong>手機拍照</strong><br>打開線上版，點「拍照掃描發票」按鈕直接開相機拍 QR Code。支援 iPhone 和 Android。</div>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🖼️</div>
+<div><strong>上傳照片</strong><br>拖放或選擇發票照片（JPG/PNG），批次掃描整個資料夾。</div>
+</div>
+
+<div class="feature">
+<div class="feature-icon">📟</div>
+<div><strong>條碼掃描器</strong><br>直接貼上掃描器讀到的 QR 字串，不需照片。</div>
+</div>
+
+<h2>辨識的資料欄位</h2>
+<table>
+<tr><th>欄位</th><th>說明</th><th>範例</th></tr>
+<tr><td>發票字軌</td><td>英文代碼</td><td>AB</td></tr>
+<tr><td>發票號碼</td><td>8 位數字</td><td>12345678</td></tr>
+<tr><td>日期</td><td>自動民國轉西元</td><td>2024-08-31</td></tr>
+<tr><td>銷售額</td><td>未稅金額</td><td>NT$1,000</td></tr>
+<tr><td>稅額</td><td>營業稅</td><td>NT$50</td></tr>
+<tr><td>買方統編</td><td>8 位數字</td><td>12345678</td></tr>
+<tr><td>賣方統編</td><td>8 位數字</td><td>87654321</td></tr>
+<tr><td>品項明細</td><td>名稱、數量、單價</td><td>影印紙 x2</td></tr>
+</table>
+
+<h2>技術規格</h2>
+<p>DocRush 支援財政部電子發票證明聯二維條碼規格 <strong>v1.9</strong>：</p>
+<ul>
+<li>77 字元固定前綴（發票號碼、民國年日期、十六進位金額、統編）</li>
+<li>Base64 編碼的品項明細</li>
+<li>自動民國年轉換（民國年 + 1911 = 西元年）</li>
+<li>統編加權乘積法驗證</li>
+<li>稅額自動驗算（銷售額 × 5%）</li>
+</ul>
+
+<h2>使用方式</h2>
+<pre><code># CLI 掃描
+docrush scan invoice.jpg
+docrush scan invoices/*.jpg --direction input -o 進項.json
+
+# QR 字串直接解析
+docrush parse "AB12345678113083100001234000003E8..."
+
+# Web API
+curl -X POST http://localhost:3000/v1/scan -F "file=@invoice.jpg"</code></pre>
+
+<h2>解析速度</h2>
+<p>單張發票解析時間 <strong>&lt; 1ms</strong>，不需等待。批次掃描 100 張發票也在 1 秒內完成。</p>
+
+<a href="https://docrush-xcf6.onrender.com" class="cta">立即掃描發票（免安裝）</a>
+
+<p class="updated">最後更新：2027-01-01 &middot; <a href="./">返回首頁</a> &middot; <a href="https://github.com/shiftline-tw/docrush">GitHub</a></p>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DocRush 統一發票掃描","applicationCategory":"BusinessApplication","operatingSystem":"macOS, Windows, Linux, Web","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"description":"免費掃描統一發票 QR Code，自動辨識發票號碼、日期、金額、統編、品項。","url":"https://shiftline-tw.github.io/docrush/invoice-scanner.html"}
+</script>
+</body>
+</html>

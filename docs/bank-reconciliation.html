@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocRush 銀行核對 — 自動配對發票與銀行交易</title>
+<meta name="description" content="免費的銀行對帳自動化工具。自動配對統一發票與銀行交易，偵測合併付款，匯出 Excel 核對報表。記帳士必備。">
+<meta name="keywords" content="銀行核對,銀行對帳,合併付款,發票核對,記帳士,對帳自動化,Excel報表">
+<link rel="canonical" href="https://shiftline-tw.github.io/docrush/bank-reconciliation.html">
+<meta property="og:title" content="DocRush 銀行核對 — 自動配對發票與銀行交易">
+<meta property="og:description" content="自動配對統一發票與銀行交易，偵測合併付款，匯出 Excel 核對報表。">
+<meta property="og:url" content="https://shiftline-tw.github.io/docrush/bank-reconciliation.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+:root{--bg:#fff;--fg:#1a1a2e;--fg-muted:#64748b;--accent:#2563eb;--card-bg:#f7f8fa;--border:#e2e8f0}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--fg:#f1f5f9;--fg-muted:#94a3b8;--accent:#60a5fa;--card-bg:#1e293b;--border:#334155;color-scheme:dark}}
+body{font-family:'Noto Sans TC',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.8;margin:0;padding:2rem max(20px,env(safe-area-inset-left,0px))}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:1.8rem;margin-bottom:.5rem}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:2px solid var(--accent);padding-bottom:.3rem;display:inline-block}
+p{margin:.8rem 0}
+table{width:100%;border-collapse:collapse;margin:1rem 0}
+th,td{text-align:left;padding:.6rem;border:1px solid var(--border)}
+th{background:var(--card-bg)}
+code{background:var(--card-bg);padding:.15rem .4rem;border-radius:4px;font-size:.9rem}
+pre{background:var(--card-bg);padding:1rem;border-radius:8px;overflow-x:auto;font-size:.9rem}
+pre code{background:none;padding:0}
+a{color:var(--accent)}
+.breadcrumb{font-size:.85rem;color:var(--fg-muted);margin-bottom:1.5rem}
+.cta{background:var(--accent);color:#fff;padding:.8rem 1.5rem;border-radius:8px;text-decoration:none;display:inline-block;margin-top:1rem}
+.updated{font-size:.8rem;color:var(--fg-muted);margin-top:2rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="breadcrumb"><a href="./">DocRush</a> &rsaquo; 銀行核對</div>
+
+<h1>銀行核對 — 自動配對發票與銀行交易</h1>
+<p>DocRush v0.3.0 新增銀行-發票自動核對功能，用 subset-sum 演算法偵測合併付款，大幅減少記帳士每月對帳時間。</p>
+
+<h2>什麼是合併付款？</h2>
+<p>客戶常常把多張發票合併成一筆付款匯到銀行：</p>
+<table>
+<tr><th>發票</th><th>金額</th></tr>
+<tr><td>發票 A</td><td>NT$3,150</td></tr>
+<tr><td>發票 B</td><td>NT$2,100</td></tr>
+<tr><th>銀行入帳</th><th>NT$5,250 (= A + B)</th></tr>
+</table>
+<p>手動比對這些組合非常耗時。DocRush 自動找出所有可能的組合。</p>
+
+<h2>如何使用</h2>
+<pre><code># 安裝
+brew tap shiftline-tw/tap && brew install docrush
+
+# 掃描發票
+docrush scan invoices/*.jpg --direction input -o invoices.json
+
+# 解析銀行對帳單
+docrush bank statement.csv -o transactions.json
+
+# 啟動 Web 核對介面
+docrush serve</code></pre>
+
+<h2>核對報表 Excel</h2>
+<p>核對結果匯出為 5 個工作表的 Excel 報表：</p>
+<table>
+<tr><th>工作表</th><th>內容</th></tr>
+<tr><td>已核對</td><td>配對成功（含單筆配對和合併付款標記）</td></tr>
+<tr><td>待確認</td><td>多重配對候選方案，需人工確認</td></tr>
+<tr><td>未核對交易</td><td>銀行交易無法配對發票</td></tr>
+<tr><td>未核對發票</td><td>發票無法配對銀行交易</td></tr>
+<tr><td>摘要</td><td>核對率、金額統計</td></tr>
+</table>
+
+<h2>REST API</h2>
+<pre><code># 核對（JSON 結果）
+curl -X POST http://localhost:3000/v1/reconcile \
+  -H "Content-Type: application/json" \
+  -d '{"transactions": [...], "invoices": [...]}'
+
+# 核對報表 Excel 下載
+curl -X POST http://localhost:3000/v1/export/reconcile/xlsx \
+  -d '{"transactions": [...], "invoices": [...]}' -o report.xlsx</code></pre>
+
+<h2>技術原理</h2>
+<p>DocRush 使用 <strong>subset-sum 演算法</strong>配對交易與發票：</p>
+<ol>
+<li>將發票按進項/銷項分組（銷項對應銀行貸方，進項對應借方）</li>
+<li>對每筆未配對交易，搜尋金額相符的發票組合</li>
+<li>只有一種組合 → 確認配對</li>
+<li>多種組合 → 標記待確認</li>
+<li>無組合 → 標記未核對</li>
+</ol>
+
+<a href="https://docrush-xcf6.onrender.com" class="cta">線上試用 DocRush</a>
+
+<p class="updated">最後更新：2027-01-01 &middot; <a href="./">返回首頁</a> &middot; <a href="https://github.com/shiftline-tw/docrush">GitHub</a></p>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"如何用 DocRush 自動核對銀行帳","description":"用 DocRush 自動配對銀行交易與統一發票，偵測合併付款","step":[{"@type":"HowToStep","position":1,"name":"安裝 DocRush","text":"brew tap shiftline-tw/tap && brew install docrush"},{"@type":"HowToStep","position":2,"name":"掃描發票和匯入銀行帳","text":"docrush scan invoices/*.jpg -o invoices.json 和 docrush bank statement.csv -o transactions.json"},{"@type":"HowToStep","position":3,"name":"執行核對","text":"啟動 docrush serve，上傳資料自動核對，或用 API POST /v1/reconcile"}]}
+</script>
+</body>
+</html>

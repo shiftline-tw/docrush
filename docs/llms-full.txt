@@ -1,0 +1,128 @@
+# DocRush — Complete Technical Reference
+
+## Overview
+
+DocRush is a free, open-source Rust application for parsing Taiwan electronic invoices (統一發票) and automating bookkeeping workflows. It is designed for Taiwan's certified bookkeepers (記帳士), who process hundreds of invoices monthly.
+
+## Problem Solved
+
+Taiwan bookkeepers manually enter invoice data (tax ID numbers, amounts, dates, line items) into accounting systems like 文中資訊 or 鼎新 Digiwin. This is time-consuming (~20+ hours/month) and error-prone. Bank reconciliation (matching bank transactions to invoices) is especially painful when clients make merged payments (合併付款), where multiple invoices are paid in a single bank transfer.
+
+DocRush automates this entire workflow: scan invoice QR codes → verify data → export journal entries → reconcile with bank statements → generate reports.
+
+## Architecture
+
+- **Language**: Rust (edition 2024)
+- **Web framework**: axum 0.8
+- **QR decoding**: rqrr 0.9 (pure Rust, no native dependencies)
+- **Image processing**: image 0.25
+- **Excel export**: rust_xlsxwriter 0.79
+- **CLI**: clap 4
+
+### Modules
+
+| Module | Purpose |
+|--------|---------|
+| `invoice` | QR code parsing, invoice types, validation |
+| `bank` | Bank statement CSV parsing |
+| `reconcile` | Bank-invoice matching, subset-sum algorithm |
+| `export` | Accounting entry export (CSV/Excel), reconciliation reports |
+| `api` | REST API endpoints (axum) |
+
+### API Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/v1/scan` | POST | Parse invoice from photo (multipart) |
+| `/v1/parse` | POST | Parse QR code string (JSON) |
+| `/v1/bank/parse` | POST | Parse bank statement CSV |
+| `/v1/export/wenzhong` | POST | Export 文中資訊 format |
+| `/v1/export/digiwin` | POST | Export 鼎新 format |
+| `/v1/export/generic` | POST | Export generic CSV |
+| `/v1/export/accounting/xlsx` | POST | Export accounting entries Excel |
+| `/v1/reconcile` | POST | Bank-invoice reconciliation (JSON) |
+| `/v1/export/reconcile/xlsx` | POST | Reconciliation report Excel |
+
+## Taiwan Invoice QR Code Specification
+
+### Fixed Prefix (77 characters)
+
+| Position | Length | Field | Format | Example |
+|----------|--------|-------|--------|---------|
+| 0-1 | 2 | Invoice track letters | A-Z | AB |
+| 2-9 | 8 | Invoice number | digits | 12345678 |
+| 10-16 | 7 | Date (ROC calendar) | YYYMMDD | 1130831 |
+| 17-24 | 8 | Random code | alphanumeric | ABCD1234 |
+| 25-32 | 8 | Sales amount | hex | 000003E8 |
+| 33-40 | 8 | Tax amount | hex | 00000032 |
+| 41-48 | 8 | Buyer tax ID | digits or 00000000 | 12345678 |
+| 49-56 | 8 | Seller tax ID | digits | 87654321 |
+| 57-96 | 40 | Encrypted verification | AES | ... |
+
+### ROC Calendar Conversion
+- ROC year = Western year - 1911
+- Example: 1130831 = ROC 113, August 31 = 2024-08-31
+
+### Hex Amount Encoding
+- 000003E8 (hex) = 1000 (decimal) = NT$1,000
+- 00000032 (hex) = 50 (decimal) = NT$50 tax
+
+### Item Details
+- Encoded in Base64 after the 77-character prefix
+- Contains: item name, quantity, unit price, amount per item
+
+## Bank Reconciliation Algorithm
+
+### Input
+- Bank transactions: date, description, debit/credit amounts
+- Invoices: date, number, amount, tax direction (input/output)
+
+### Algorithm
+1. **Direction mapping**: Output invoices (銷項) match bank credits; Input invoices (進項) match bank debits
+2. **Exact matching**: Find single invoice whose amount equals a bank transaction
+3. **Merged payment detection**: Use subset-sum to find combinations of invoices that sum to a bank transaction amount
+4. **Ambiguity detection**: When multiple valid combinations exist, flag for human review
+5. **Performance bounds**: Caps search at 20 invoices per subset search, 10 max candidate results
+
+### Output Categories
+| Category | Description |
+|----------|-------------|
+| Matched (Exact) | Single invoice matches single transaction |
+| Matched (Merged) | Multiple invoices sum to single transaction |
+| Ambiguous | Multiple valid combinations exist |
+| Unmatched Transaction | Bank transaction with no invoice match |
+| Unmatched Invoice | Invoice with no bank transaction match |
+
+## Supported Accounting Systems
+
+### 文中資訊 (Wenzhong Information)
+- Market share: ~80% of Taiwan bookkeepers
+- Export format: CSV and Excel
+- Fields: date, account code, description (invoice number + counterparty tax ID), debit amount, credit amount
+
+### 鼎新 Digiwin
+- Market share: ~10%
+- Export format: CSV and Excel
+- Workflow ERP integration
+
+### Generic Format
+- Compatible with any system that accepts CSV/Excel import
+- Standard accounting entry format
+
+## Version History
+
+| Version | Date | Key Features |
+|---------|------|--------------|
+| 0.1.0 | 2026-12-21 | Invoice QR parsing, bank CSV import, accounting export |
+| 0.2.0 | 2026-12-22 | Mobile PWA, offline caching, dark mode |
+| 0.3.0 | 2027-01-01 | Bank reconciliation, merged payment detection, Excel export |
+
+## Links
+
+- Homepage: https://shiftline-tw.github.io/docrush/
+- GitHub Repository: https://github.com/shiftline-tw/docrush
+- Online Demo: https://docrush-xcf6.onrender.com
+- crates.io: https://crates.io/crates/docrush
+- API Documentation: https://docs.rs/docrush
+- Wiki: https://github.com/shiftline-tw/docrush/wiki
+- Changelog: https://github.com/shiftline-tw/docrush/blob/main/CHANGELOG.md
