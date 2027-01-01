@@ -30,6 +30,8 @@ DocRush 讓你用**拍照**或**掃描器**把發票資料秒轉成會計分錄�
 - **100% 離線**，資料不上傳，客戶隱私有保障
 - **永久免費**，MIT 開源
 - 支援**文中資訊**、**鼎新 (Digiwin)**、**通用 CSV**三大會計系統
+- **銀行核對**：自動偵測合併付款，多重配對列出候選方案
+- **Excel 匯出**：核對報表、會計分錄直接輸出 `.xlsx`
 
 ## 功能一覽
 
@@ -38,7 +40,8 @@ DocRush 讓你用**拍照**或**掃描器**把發票資料秒轉成會計分錄�
 | 電子發票 QR Code 解碼 | 發票照片 (JPG/PNG) | 結構化 JSON（號碼、日期、統編、金額、品項） |
 | QR 字串直接解析 | 掃描器讀到的 QR 字串 | 同上 |
 | 銀行對帳單解析 | 銀行匯出的 CSV | 交易紀錄 JSON |
-| 會計分錄匯出 | 發票 JSON | 文中資訊 / 鼎新 / 通用 CSV |
+| 銀行-發票核對 | 銀行 CSV + 發票清單 | 核對報表 JSON / Excel（含合併付款偵測） |
+| 會計分錄匯出 | 發票 JSON | 文中資訊 / 鼎新 / 通用 CSV 或 Excel |
 | 營業稅明細匯出 | 發票 JSON | 401 表附件 CSV |
 
 ## 快速開始
@@ -138,24 +141,45 @@ curl -X POST http://localhost:3000/v1/scan \
 curl -X POST http://localhost:3000/v1/parse \
   -H "Content-Type: application/json" \
   -d '{"qr_data": "AB111223341150831..."}'
+
+# 銀行-發票核對（JSON）
+curl -X POST http://localhost:3000/v1/reconcile \
+  -H "Content-Type: application/json" \
+  -d '{"transactions": [...], "invoices": [...]}'
+
+# 核對報表下載（Excel）
+curl -X POST http://localhost:3000/v1/export/reconcile/xlsx \
+  -H "Content-Type: application/json" \
+  -d '{"transactions": [...], "invoices": [...]}' -o reconciliation.xlsx
+
+# 會計分錄下載（Excel）
+curl -X POST http://localhost:3000/v1/export/accounting/xlsx \
+  -H "Content-Type: application/json" \
+  -d '[...]' -o entries.xlsx
 ```
 
 ## 記帳士工作流程
 
 ```
-拍照/掃描發票 → docrush scan → invoices.json → docrush export → 匯入會計系統
-                                                              ↘ 401 表明細 CSV
-銀行對帳單 CSV → docrush bank → transactions.json → 核對用
+拍照/掃描發票 → docrush scan → invoices.json → docrush export → 匯入會計系統 (CSV/Excel)
+                                      ↓                      ↘ 401 表明細 CSV
+銀行對帳單 CSV → docrush bank → transactions.json
+                                      ↓
+                              /v1/reconcile → 核對報表 (JSON/Excel)
+                                              ├── 已核對（單筆 / 合併付款）
+                                              ├── 待確認（多重配對候選）
+                                              └── 未核對（交易 / 發票）
 ```
 
 ## 相容性
 
 | 會計系統 | 格式 |
 |---------|------|
-| 文中資訊 | ✅ 完整支援（~80% 市佔） |
-| 鼎新 Digiwin | ✅ 完整支援 |
-| 通用 CSV | ✅ 任何系統可匯入 |
-| 401 營業稅申報 | ✅ 附件格式 |
+| 文中資訊 | ✅ 完整支援（~80% 市佔）CSV / Excel |
+| 鼎新 Digiwin | ✅ 完整支援 CSV / Excel |
+| 通用格式 | ✅ 任何系統可匯入 CSV / Excel |
+| 401 營業稅申報 | ✅ 附件格式 CSV |
+| 銀行核對報表 | ✅ JSON / Excel（含合併付款偵測） |
 
 | 平台 | 支援 |
 |------|------|
