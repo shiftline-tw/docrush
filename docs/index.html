@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DocRush — 記帳士文件助手</title>
-<meta name="description" content="免費的發票解析工具，專為台灣記帳士打造。手機拍照掃發票、匯入銀行對帳單、一鍵匯出會計分錄。電腦手機都能用，只有 3MB。">
-<meta name="keywords" content="記帳士,發票,統一發票,QR Code,會計分錄,文中資訊,鼎新,Digiwin,銀行對帳單,進項,銷項,401申報,免費,開源,台灣,手機,PWA">
+<meta name="description" content="免費的發票解析工具，專為台灣記帳士打造。手機拍照掃發票、銀行核對自動配對、合併付款偵測、一鍵匯出會計分錄 CSV/Excel。">
+<meta name="keywords" content="記帳士,發票,統一發票,QR Code,會計分錄,文中資訊,鼎新,Digiwin,銀行對帳單,銀行核對,合併付款,Excel,進項,銷項,401申報,免費,開源,台灣,手機,PWA">
 <meta name="author" content="ShiftLine">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DocRush — 免費的台灣發票解析工具">
@@ -322,13 +322,13 @@ footer a{color:var(--fg-muted)}
       </div>
       <div class="feature">
         <div class="feature-icon">🏦</div>
-        <h3>銀行對帳單匯入</h3>
-        <p>上傳銀行 CSV，自動辨識各銀行的欄位格式，不管是民國年還是西元年都認得。</p>
+        <h3>銀行核對 + 合併付款偵測</h3>
+        <p>上傳銀行 CSV 和發票，自動配對交易與發票。同一筆匯入對應多張發票？系統自動列出所有可能組合，在 Excel 裡一眼確認。</p>
       </div>
       <div class="feature">
         <div class="feature-icon">📋</div>
-        <h3>一鍵匯出分錄</h3>
-        <p>自動產生借貸分錄 CSV，直接匯入文中資訊、鼎新 Workflow，或通用格式。也能匯出 401 營業稅明細。</p>
+        <h3>匯出分錄 CSV / Excel</h3>
+        <p>自動產生借貸分錄，直接匯入文中資訊、鼎新、或通用格式。支援 CSV 和 Excel (.xlsx)，也能匯出 401 營業稅明細和核對報表。</p>
       </div>
       <div class="feature">
         <div class="feature-icon">🔒</div>
@@ -561,10 +561,10 @@ window.addEventListener('scroll',()=>{
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "macOS, Windows, Linux",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"},
-  "description": "免費開源的台灣發票解析工具，專為記帳士打造。手機拍照掃發票、匯入銀行對帳單、一鍵匯出會計分錄。",
+  "description": "免費開源的台灣發票解析工具，專為記帳士打造。手機拍照掃發票、銀行核對自動配對、合併付款偵測、會計分錄匯出 CSV/Excel。",
   "url": "https://shiftline-tw.github.io/docrush/",
   "downloadUrl": "https://github.com/shiftline-tw/docrush/releases/latest",
-  "softwareVersion": "0.2.0",
+  "softwareVersion": "0.3.0",
   "fileSize": "3MB",
   "author": {"@type": "Organization", "name": "ShiftLine"}
 }
