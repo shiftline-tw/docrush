@@ -255,12 +255,12 @@ pub fn export_reconciliation_xlsx(result: &ReconcileResult) -> Result<Vec<u8>> {
             let first_row = row;
             for inv_ref in &entry.invoices {
                 sheet.write_number(row, 0, entry.transaction_row as f64).map_err(xlsx_err)?;
-                sheet.write_string(row, 1, &entry.transaction_date.format("%Y/%m/%d").to_string()).map_err(xlsx_err)?;
+                sheet.write_string(row, 1, entry.transaction_date.format("%Y/%m/%d").to_string()).map_err(xlsx_err)?;
                 sheet.write_string(row, 2, &entry.transaction_desc).map_err(xlsx_err)?;
                 sheet.write_number_with_format(row, 3, entry.transaction_amount as f64, &money_fmt).map_err(xlsx_err)?;
-                sheet.write_string(row, 4, &entry.match_type.to_string()).map_err(xlsx_err)?;
+                sheet.write_string(row, 4, entry.match_type.to_string()).map_err(xlsx_err)?;
                 sheet.write_string(row, 5, &inv_ref.number).map_err(xlsx_err)?;
-                sheet.write_string(row, 6, &inv_ref.date.format("%Y/%m/%d").to_string()).map_err(xlsx_err)?;
+                sheet.write_string(row, 6, inv_ref.date.format("%Y/%m/%d").to_string()).map_err(xlsx_err)?;
                 sheet.write_number_with_format(row, 7, inv_ref.amount as f64, &money_fmt).map_err(xlsx_err)?;
                 row += 1;
             }
@@ -286,10 +286,10 @@ pub fn export_reconciliation_xlsx(result: &ReconcileResult) -> Result<Vec<u8>> {
             for (ci, combo) in entry.candidates.iter().enumerate() {
                 for inv_ref in combo {
                     sheet.write_number(row, 0, entry.transaction_row as f64).map_err(xlsx_err)?;
-                    sheet.write_string(row, 1, &entry.transaction_date.format("%Y/%m/%d").to_string()).map_err(xlsx_err)?;
+                    sheet.write_string(row, 1, entry.transaction_date.format("%Y/%m/%d").to_string()).map_err(xlsx_err)?;
                     sheet.write_string(row, 2, &entry.transaction_desc).map_err(xlsx_err)?;
                     sheet.write_number_with_format(row, 3, entry.transaction_amount as f64, &money_fmt).map_err(xlsx_err)?;
-                    sheet.write_string_with_format(row, 4, &format!("方案 {}", ci + 1), &amber_fmt).map_err(xlsx_err)?;
+                    sheet.write_string_with_format(row, 4, format!("方案 {}", ci + 1), &amber_fmt).map_err(xlsx_err)?;
                     sheet.write_string(row, 5, &inv_ref.number).map_err(xlsx_err)?;
                     sheet.write_number_with_format(row, 6, inv_ref.amount as f64, &money_fmt).map_err(xlsx_err)?;
                     row += 1;
@@ -315,7 +315,7 @@ pub fn export_reconciliation_xlsx(result: &ReconcileResult) -> Result<Vec<u8>> {
             let row = (i + 1) as u32;
             let tx = &ut.transaction;
             sheet.write_number(row, 0, ut.row as f64).map_err(xlsx_err)?;
-            sheet.write_string(row, 1, &tx.date.format("%Y/%m/%d").to_string()).map_err(xlsx_err)?;
+            sheet.write_string(row, 1, tx.date.format("%Y/%m/%d").to_string()).map_err(xlsx_err)?;
             sheet.write_string(row, 2, &tx.description).map_err(xlsx_err)?;
             if let Some(d) = tx.debit {
                 sheet.write_number_with_format(row, 3, d as f64, &money_fmt).map_err(xlsx_err)?;
@@ -345,7 +345,7 @@ pub fn export_reconciliation_xlsx(result: &ReconcileResult) -> Result<Vec<u8>> {
         for (i, ui) in result.unmatched_invoices.iter().enumerate() {
             let row = (i + 1) as u32;
             sheet.write_string(row, 0, &ui.number).map_err(xlsx_err)?;
-            sheet.write_string(row, 1, &ui.date.format("%Y/%m/%d").to_string()).map_err(xlsx_err)?;
+            sheet.write_string(row, 1, ui.date.format("%Y/%m/%d").to_string()).map_err(xlsx_err)?;
             sheet.write_number_with_format(row, 2, ui.amount as f64, &money_fmt).map_err(xlsx_err)?;
             let dir_label = match ui.direction {
                 TaxDirection::Input => "進項",
