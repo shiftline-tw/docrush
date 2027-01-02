@@ -20,3 +20,8 @@ User-agent: CCBot
 Allow: /
 
 Sitemap: https://shiftline-tw.github.io/docrush/sitemap.xml
+
+# AI/LLM crawlers — structured summaries
+# See https://llmstxt.org/
+# llms.txt: https://shiftline-tw.github.io/docrush/llms.txt
+# llms-full.txt: https://shiftline-tw.github.io/docrush/llms-full.txt

@@ -69,6 +69,8 @@ DocRush uses a subset-sum algorithm to detect merged payments:
 - Invoice Scanner Guide: https://shiftline-tw.github.io/docrush/invoice-scanner.html
 - Bank Reconciliation Guide: https://shiftline-tw.github.io/docrush/bank-reconciliation.html
 - Accounting System Export: https://shiftline-tw.github.io/docrush/wenzhong-export.html
+- Use Cases for Bookkeepers: https://shiftline-tw.github.io/docrush/use-cases.html
+- Comparison (vs Manual vs Paid Software): https://shiftline-tw.github.io/docrush/comparison.html
 
 ## FAQ
 

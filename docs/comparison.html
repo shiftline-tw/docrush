@@ -7,8 +7,16 @@
 <meta name="description" content="比較三種統一發票處理方式：手動 key-in、付費掃描軟體、DocRush 免費工具。從速度、成本、正確率、銀行核對功能完整比較。">
 <meta name="keywords" content="發票處理比較,記帳士工具比較,發票掃描軟體,手動key-in,DocRush,免費發票工具,統一發票自動化">
 <link rel="canonical" href="https://shiftline-tw.github.io/docrush/comparison.html">
+<meta property="og:type" content="article">
 <meta property="og:title" content="DocRush vs 手動 Key-in vs 付費軟體">
 <meta property="og:description" content="記帳士發票處理方式完整比較：速度、成本、正確率、銀行核對。">
+<meta property="og:url" content="https://shiftline-tw.github.io/docrush/comparison.html">
+<meta property="og:site_name" content="DocRush">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DocRush vs 手動 Key-in vs 付費軟體">
+<meta name="twitter:description" content="記帳士發票處理方式完整比較：速度、成本、正確率、銀行核對。">
+<link rel="alternate" hreflang="zh-Hant" href="https://shiftline-tw.github.io/docrush/comparison.html">
+<link rel="alternate" hreflang="en" href="https://shiftline-tw.github.io/docrush/en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
@@ -171,6 +179,12 @@ td:first-child{text-align:left;font-weight:600}
 </div>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"記帳士發票處理方式比較：手動 Key-in vs 付費軟體 vs DocRush","description":"從成本、速度、正確率、銀行核對功能完整比較三種統一發票處理方式","author":{"@type":"Organization","name":"ShiftLine"},"datePublished":"2027-01-03","dateModified":"2027-01-03"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"DocRush 跟付費軟體差在哪？","acceptedAnswer":{"@type":"Answer","text":"DocRush 完全免費、MIT 開源、不限人數。速度更快（< 1ms vs 2-5 秒），正確率更高（QR Code 解碼 0% 錯誤率 vs OCR 0.5-2%），且獨家支援 subset-sum 合併付款偵測。"}},{"@type":"Question","name":"DocRush 的銀行核對比付費軟體強在哪？","acceptedAnswer":{"@type":"Answer","text":"DocRush 使用 subset-sum 演算法，能自動偵測合併付款（多張發票合併成一筆銀行交易）。大部分付費軟體只支援一對一配對。"}},{"@type":"Question","name":"為什麼 DocRush 錯誤率是 0%？","acceptedAnswer":{"@type":"Answer","text":"因為 DocRush 直接解碼發票上的 QR Code 數位資料，不是用 OCR 辨識文字。QR Code 本身就包含發票的所有結構化資訊，再用加權乘積法驗證統編、比對稅額。"}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DocRush","item":"https://shiftline-tw.github.io/docrush/"},{"@type":"ListItem","position":2,"name":"方案比較","item":"https://shiftline-tw.github.io/docrush/comparison.html"}]}
 </script>
 </body>
 </html>
