@@ -25,6 +25,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://shiftline-tw.github.io/docrush/comparison.html</loc>
+    <lastmod>2027-01-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://shiftline-tw.github.io/docrush/en/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>

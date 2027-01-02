@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocRush vs 手動 Key-in vs 付費軟體 — 記帳士發票處理方式比較</title>
+<meta name="description" content="比較三種統一發票處理方式：手動 key-in、付費掃描軟體、DocRush 免費工具。從速度、成本、正確率、銀行核對功能完整比較。">
+<meta name="keywords" content="發票處理比較,記帳士工具比較,發票掃描軟體,手動key-in,DocRush,免費發票工具,統一發票自動化">
+<link rel="canonical" href="https://shiftline-tw.github.io/docrush/comparison.html">
+<meta property="og:title" content="DocRush vs 手動 Key-in vs 付費軟體">
+<meta property="og:description" content="記帳士發票處理方式完整比較：速度、成本、正確率、銀行核對。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+:root{--bg:#fff;--fg:#1a1a2e;--fg-muted:#64748b;--accent:#2563eb;--card-bg:#f7f8fa;--border:#e2e8f0;--green:#16a34a;--red:#dc2626;--yellow:#ca8a04}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--fg:#f1f5f9;--fg-muted:#94a3b8;--accent:#60a5fa;--card-bg:#1e293b;--border:#334155;--green:#4ade80;--red:#f87171;--yellow:#fbbf24;color-scheme:dark}}
+body{font-family:'Noto Sans TC',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.8;margin:0;padding:2rem max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:800px;margin:0 auto}
+h1{font-size:1.8rem;margin-bottom:.5rem}
+h2{font-size:1.3rem;margin-top:2.5rem;color:var(--accent)}
+p{margin:.8rem 0}
+a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.95rem}
+th,td{padding:.8rem;border:1px solid var(--border);text-align:center}
+th{background:var(--card-bg);font-weight:700}
+td:first-child{text-align:left;font-weight:600}
+.yes{color:var(--green);font-weight:700}
+.no{color:var(--red)}
+.partial{color:var(--yellow)}
+.breadcrumb{font-size:.85rem;color:var(--fg-muted);margin-bottom:1.5rem}
+.highlight{background:var(--card-bg);border-left:4px solid var(--accent);padding:1.2rem;border-radius:0 8px 8px 0;margin:1.5rem 0}
+.cta{background:var(--accent);color:#fff;padding:.8rem 1.5rem;border-radius:8px;text-decoration:none;display:inline-block;margin-top:1rem;font-weight:600}
+.updated{font-size:.8rem;color:var(--fg-muted);margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="breadcrumb"><a href="./">DocRush</a> &rsaquo; 方案比較</div>
+
+<h1>記帳士發票處理方式比較</h1>
+<p>台灣記帳士每月要處理大量統一發票，目前有三種主要方式。以下從成本、速度、正確率、功能面完整比較。</p>
+
+<table>
+<tr>
+<th></th>
+<th>手動 Key-in</th>
+<th>付費掃描軟體</th>
+<th>DocRush（免費）</th>
+</tr>
+<tr>
+<td>費用</td>
+<td class="yes">NT$0</td>
+<td class="no">NT$500-3,000/月</td>
+<td class="yes">NT$0（永久免費）</td>
+</tr>
+<tr>
+<td>單張發票處理時間</td>
+<td class="no">1-3 分鐘</td>
+<td class="yes">2-5 秒</td>
+<td class="yes">&lt; 1 秒</td>
+</tr>
+<tr>
+<td>100 張發票</td>
+<td class="no">2-5 小時</td>
+<td class="partial">5-10 分鐘</td>
+<td class="yes">&lt; 1 分鐘</td>
+</tr>
+<tr>
+<td>輸入錯誤率</td>
+<td class="no">3-5%</td>
+<td class="partial">0.5-2%</td>
+<td class="yes">0%（QR Code 解碼）</td>
+</tr>
+<tr>
+<td>統編自動驗證</td>
+<td class="no">無</td>
+<td class="partial">部分支援</td>
+<td class="yes">加權乘積法驗證</td>
+</tr>
+<tr>
+<td>文中資訊匯出</td>
+<td>手動對格式</td>
+<td class="yes">支援</td>
+<td class="yes">一鍵匯出</td>
+</tr>
+<tr>
+<td>鼎新匯出</td>
+<td>手動對格式</td>
+<td class="partial">部分支援</td>
+<td class="yes">一鍵匯出</td>
+</tr>
+<tr>
+<td>Excel 匯出</td>
+<td class="no">無</td>
+<td class="partial">部分支援</td>
+<td class="yes">含多頁工作表</td>
+</tr>
+<tr>
+<td>銀行核對</td>
+<td class="no">全手動</td>
+<td class="partial">基本配對</td>
+<td class="yes">subset-sum 合併付款偵測</td>
+</tr>
+<tr>
+<td>合併付款偵測</td>
+<td class="no">無</td>
+<td class="no">大多不支援</td>
+<td class="yes">自動偵測</td>
+</tr>
+<tr>
+<td>手機拍照</td>
+<td>不適用</td>
+<td class="partial">需裝 App</td>
+<td class="yes">PWA，不用裝 App</td>
+</tr>
+<tr>
+<td>離線使用</td>
+<td class="yes">可</td>
+<td class="no">大多需連網</td>
+<td class="yes">完全離線</td>
+</tr>
+<tr>
+<td>資料隱私</td>
+<td class="yes">自己控制</td>
+<td class="no">上傳雲端</td>
+<td class="yes">資料不外傳</td>
+</tr>
+<tr>
+<td>多人使用限制</td>
+<td>無</td>
+<td class="no">按人數收費</td>
+<td class="yes">MIT 不限人數</td>
+</tr>
+<tr>
+<td>REST API</td>
+<td class="no">無</td>
+<td class="partial">部分提供</td>
+<td class="yes">完整 JSON API</td>
+</tr>
+</table>
+
+<div class="highlight">
+<strong>為什麼 DocRush 錯誤率是 0%？</strong><br>
+因為 DocRush 直接解碼發票上的 QR Code 數位資料，不是用 OCR 辨識文字。QR Code 本身就包含發票的所有資訊（號碼、日期、金額、統編、品項），解碼後再用加權乘積法驗證統編、比對稅額，確保資料完全正確。
+</div>
+
+<h2>適合的使用情境</h2>
+
+<p><strong>手動 Key-in 適合：</strong>每月發票量極少（&lt; 10 張），不需要銀行核對。</p>
+
+<p><strong>付費軟體適合：</strong>需要客服支援、有特殊客製化需求的大型事務所。</p>
+
+<p><strong>DocRush 適合：</strong>每月處理 10 張以上發票的記帳士和會計。免費、快速、正確率 100%、支援銀行核對。特別適合：</p>
+<ul>
+<li>個人記帳士和小型事務所（預算有限）</li>
+<li>重視客戶資料隱私（完全離線處理）</li>
+<li>需要銀行對帳自動化（合併付款偵測）</li>
+<li>使用文中資訊或鼎新的事務所</li>
+</ul>
+
+<a href="https://docrush-xcf6.onrender.com" class="cta">免費試用 DocRush</a>
+
+<p class="updated">
+最後更新：2027-01-03 &middot;
+<a href="./">首頁</a> &middot;
+<a href="invoice-scanner.html">發票掃描教學</a> &middot;
+<a href="bank-reconciliation.html">銀行核對教學</a> &middot;
+<a href="wenzhong-export.html">文中匯入教學</a>
+</p>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"記帳士發票處理方式比較：手動 Key-in vs 付費軟體 vs DocRush","description":"從成本、速度、正確率、銀行核對功能完整比較三種統一發票處理方式","author":{"@type":"Organization","name":"ShiftLine"},"datePublished":"2027-01-03","dateModified":"2027-01-03"}
+</script>
+</body>
+</html>

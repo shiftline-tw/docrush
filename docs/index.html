@@ -553,6 +553,10 @@ footer a{color:var(--fg-muted)}
         <strong style="font-size:1.05rem">文中資訊匯入教學</strong>
         <p style="color:var(--fg-muted);font-size:.9rem;margin-top:.3rem">三步驟匯出文中格式的會計分錄</p>
       </a>
+      <a href="comparison.html" style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius);padding:1.5rem;text-decoration:none;color:var(--fg);text-align:left">
+        <strong style="font-size:1.05rem">方案比較</strong>
+        <p style="color:var(--fg-muted);font-size:.9rem;margin-top:.3rem">DocRush vs 手動 vs 付費軟體完整比較</p>
+      </a>
     </div>
   </div>
 </section>
@@ -633,6 +637,19 @@ window.addEventListener('scroll',()=>{
     {"@type": "HowToStep", "position": 2, "name": "掃描發票", "text": "執行 docrush scan invoice.jpg 掃描發票照片，或用 Web 介面拖放照片。系統自動辨識發票號碼、日期、金額、統編、品項。"},
     {"@type": "HowToStep", "position": 3, "name": "匯出會計分錄", "text": "執行 docrush export invoices.json --system wenzhong -o entries.csv 匯出文中資訊格式。也支援鼎新和通用 CSV/Excel 格式。"}
   ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "DocRush",
+  "url": "https://shiftline-tw.github.io/docrush/",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://github.com/shiftline-tw/docrush/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
 }
 </script>
 <script type="application/ld+json">
