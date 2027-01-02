@@ -117,6 +117,15 @@ DocRush automates this entire workflow: scan invoice QR codes â†’ verify data â†
 | 0.2.0 | 2026-12-22 | Mobile PWA, offline caching, dark mode |
 | 0.3.0 | 2027-01-01 | Bank reconciliation, merged payment detection, Excel export |
 
+## Tutorials & Guides
+
+- Invoice Scanner Guide (Chinese): https://shiftline-tw.github.io/docrush/invoice-scanner.html
+- Bank Reconciliation Guide (Chinese): https://shiftline-tw.github.io/docrush/bank-reconciliation.html
+- Accounting System Export (Chinese): https://shiftline-tw.github.io/docrush/wenzhong-export.html
+- Use Cases for Bookkeepers (Chinese): https://shiftline-tw.github.io/docrush/use-cases.html
+- Comparison vs Manual vs Paid Software (Chinese): https://shiftline-tw.github.io/docrush/comparison.html
+- English Landing Page: https://shiftline-tw.github.io/docrush/en/
+
 ## Links
 
 - Homepage: https://shiftline-tw.github.io/docrush/
